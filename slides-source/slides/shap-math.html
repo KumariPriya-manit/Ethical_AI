@@ -1,0 +1,19 @@
+<section id="shap-math">
+<div class="head">
+<p class="eyebrow">SHAP · HOW IT WORKS</p>
+<h2 class="title">SHAP splits a prediction among features the way game theory splits a payout</h2>
+</div>
+<p class="eq anim" style="--i:1;">φᵢ = Σ_S⊆F∖{i} [ |S|! (|F| − |S| − 1)! / |F|! ] · [ v(S ∪ {i}) − v(S) ]<br>f(x) = φ₀ + Σᵢ φᵢ, with φ₀ = E[f(X)]</p>
+<div class="row" style="gap:40px;">
+<div class="col">
+<p class="label">THE GAME</p>
+<p class="small">Players are features. A coalition S is the set of features we reveal; v(S) is the model’s expected output when only x_S is known. φᵢ is feature i’s average marginal contribution over every order in which features could join.</p>
+</div>
+<div class="col">
+<p class="label">WHY THIS FORMULA</p>
+<p class="small">It is the only attribution with local accuracy (the φ’s sum to f(x) − φ₀), symmetry, missingness and consistency. Exact cost grows as 2^|F|: KernelSHAP samples coalitions; TreeSHAP is exact in polynomial time for tree ensembles.</p>
+</div>
+</div>
+<div class="foot"><p class="src">Shapley, 1953; Lundberg &amp; Lee, NeurIPS 2017; Lundberg et al., Nature Machine Intelligence, 2020 (TreeSHAP)</p><p class="pg"></p></div>
+<aside>The weight in the sum is the probability that, in a random ordering of all features, exactly the features in S arrive before feature i. Lundberg and Lee showed LIME, DeepLIFT and several other methods are special cases of additive feature attribution, and that Shapley values are the unique solution satisfying the listed properties.</aside>
+</section>

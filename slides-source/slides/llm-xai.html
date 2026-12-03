@@ -1,0 +1,30 @@
+<section id="llm-xai" class="dark">
+<div class="head">
+<p class="eyebrow">XAI FOR LLMS</p>
+<h2 class="title">An LLM’s stated reasoning is not always its real reasoning</h2>
+</div>
+<div class="cards2" style="gap:24px;">
+<div class="card edge-o anim" style="--i:1; padding:28px 32px;">
+<p class="tag">UNFAITHFUL CHAIN OF THOUGHT</p>
+<p class="cx">When few-shot answers were reordered so the right one was always “(A)”, models followed the pattern, and their explanations never mentioned it.</p>
+<p class="tagb">Turpin et al., NeurIPS 2023</p>
+</div>
+<div class="card edge-b anim" style="--i:2; padding:28px 32px;">
+<p class="tagb">SPARSE AUTOENCODER FEATURES</p>
+<p class="cx">Dictionary learning on activations finds millions of interpretable features in a production model, including features for deception, bias and unsafe code.</p>
+<p class="tagb">Templeton et al., Anthropic, 2024</p>
+</div>
+<div class="card edge-b anim" style="--i:3; padding:28px 32px;">
+<p class="tagb">ATTRIBUTION GRAPHS</p>
+<p class="cx">Circuit tracing follows which features cause which, showing multi-step reasoning and planning inside a single forward pass.</p>
+<p class="tagb">Lindsey et al., Anthropic, 2025</p>
+</div>
+<div class="card edge-b anim" style="--i:4; padding:28px 32px;">
+<p class="tagb">LLMS EXPLAINING NEURONS</p>
+<p class="cx">GPT-4 wrote and scored natural-language explanations for every neuron in GPT-2; most explanations scored poorly.</p>
+<p class="tagb">Bills et al., OpenAI, 2023</p>
+</div>
+</div>
+<div class="foot"><p class="src">Turpin, Michael, Perez &amp; Bowman, 2023; Templeton et al., 2024; Lindsey et al., 2025; Bills et al., 2023</p><p class="pg"></p></div>
+<aside>This is the “LLM” branch of the XAI tree in the plan. Two directions: reading what the model says about itself (cheap, but can be unfaithful) and reading the model’s internals (mechanistic interpretability: expensive, but it does not rely on the model telling the truth). For high-stakes use, the second kind of evidence is stronger.</aside>
+</section>

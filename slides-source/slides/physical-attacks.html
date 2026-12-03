@@ -1,0 +1,29 @@
+<section id="physical-attacks">
+<div class="head">
+<p class="eyebrow">OUT OF THE LAB</p>
+<h2 class="title">Adversarial examples survive printing, cameras and changing viewpoints</h2>
+</div>
+<div class="cards3">
+<div class="card edge-o anim" style="--i:1;">
+<p class="tag">ROAD SIGNS</p>
+<p class="ct">Stickers on a stop sign</p>
+<p class="cx">Black-and-white stickers made a real stop sign read as “Speed Limit 45” in 100% of lab images and 84.8% of frames from a drive-by video.</p>
+<p class="tagb">Eykholt et al., CVPR 2018</p>
+</div>
+<div class="card edge-o anim" style="--i:2;">
+<p class="tag">FACE RECOGNITION</p>
+<p class="ct">Printed eyeglass frames</p>
+<p class="cx">Patterned glasses let a wearer dodge recognition or be identified as a chosen person.</p>
+<p class="tagb">Sharif et al., ACM CCS 2016</p>
+</div>
+<div class="card edge-o anim" style="--i:3;">
+<p class="tag">3D OBJECTS</p>
+<p class="ct">A turtle seen as a rifle</p>
+<p class="cx">Expectation over Transformation produced a 3D-printed turtle that ImageNet models labelled “rifle” from most angles.</p>
+<p class="tagb">Athalye et al., ICML 2018</p>
+</div>
+</div>
+<p class="body">Safety-critical settings, such as driving, airport gates and phone unlock, inherit these weaknesses.</p>
+<div class="foot"><p class="src">Eykholt et al., CVPR 2018; Sharif et al., CCS 2016; Athalye, Engstrom, Ilyas &amp; Kwok, ICML 2018</p><p class="pg"></p></div>
+<aside>The trick that makes physical attacks work is optimising over a distribution of transformations (angle, distance, lighting, printing error) instead of one fixed image. That is the Expectation over Transformation idea, and it is still PGD underneath, just with the gradient averaged over random transformations.</aside>
+</section>

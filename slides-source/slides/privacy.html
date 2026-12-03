@@ -1,0 +1,35 @@
+<section id="privacy">
+<div class="head">
+<p class="eyebrow">COPYRIGHT → DATA PROTECTION</p>
+<h2 class="title">What a model memorises, an attacker can pull back out</h2>
+</div>
+<div class="cards3">
+<div class="card edge-o anim" style="--i:1;">
+<p class="tag">MEMBERSHIP INFERENCE</p>
+<p class="cx">Shadow models learn to tell whether a given record was in the training set, from the target model’s outputs alone.</p>
+<p class="tagb">Shokri et al., IEEE S&amp;P 2017</p>
+</div>
+<div class="card edge-o anim" style="--i:2;">
+<p class="tag">TRAINING-DATA EXTRACTION</p>
+<p class="cx">Hundreds of verbatim sequences pulled from GPT-2, including names, phone numbers and email addresses.</p>
+<p class="tagb">Carlini et al., USENIX Security 2021</p>
+</div>
+<div class="card edge-o anim" style="--i:3;">
+<p class="tag">PRODUCTION MODELS</p>
+<p class="cx">Asking ChatGPT to repeat one word forever made it diverge and emit memorised training text.</p>
+<p class="tagb">Nasr et al., arXiv 2311.17035, 2023</p>
+</div>
+</div>
+<div class="cards2">
+<div class="card edge-b anim" style="--i:4; padding:28px;">
+<p class="tagb">INDIA · DPDP ACT 2023 AND RULES 2025</p>
+<p class="cx">Consent and purpose limitation for personal data, and rights to correction and erasure.</p>
+</div>
+<div class="card edge-b anim" style="--i:5; padding:28px;">
+<p class="tagb">THE ENGINEERING GAP</p>
+<p class="cx">Erasing a person from a trained model (machine unlearning) is still an open research problem; differential privacy limits memorisation at a cost in accuracy.</p>
+</div>
+</div>
+<div class="foot"><p class="src">Shokri et al., 2017; Carlini et al., 2021; Nasr et al., 2023; Digital Personal Data Protection Act, 2023</p><p class="pg"></p></div>
+<aside>The legal right to erasure assumes data sits in a database row you can delete. In a trained model it is spread across weights. Differential privacy (DP-SGD, Abadi et al., CCS 2016) bounds how much any single record can change the model, which directly limits both membership inference and extraction.</aside>
+</section>

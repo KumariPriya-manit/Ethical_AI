@@ -1,0 +1,27 @@
+<section id="fairness-example">
+<div class="head">
+<p class="eyebrow">① AI METRICS · WORKED EXAMPLE</p>
+<h2 class="title">Equal precision and equal recall can still mean unequal false alarms</h2>
+</div>
+<div class="row" style="gap:48px;">
+<div class="col" style="flex:0 0 900px;">
+<p class="small">100 applicants per group. Base rate: 50% qualified in group A, 20% in group B. Confusion counts: A has TP 40, FN 10, FP 10, TN 40; B has TP 16, FN 4, FP 4, TN 76.</p>
+<table class="t anim" style="--i:1;">
+<tr class="t-head"><th style="width:40%;">Metric</th><th style="width:20%;">Group A</th><th style="width:20%;">Group B</th><th style="width:20%;">Equal?</th></tr>
+<tr><td>TPR (recall)</td><td>0.80</td><td>0.80</td><td>Yes</td></tr>
+<tr><td>PPV (precision)</td><td>0.80</td><td>0.80</td><td>Yes</td></tr>
+<tr><td>FPR (false alarms)</td><td>0.20</td><td>0.05</td><td>No, 4×</td></tr>
+<tr><td>Selection rate</td><td>0.50</td><td>0.20</td><td>No</td></tr>
+</table>
+</div>
+<div class="col">
+<p class="label">WHY: CHOULDECHOVA’S IDENTITY</p>
+<p class="eq" style="font-size:24px;">FPR = p/(1−p) · (1−PPV)/PPV · (1−FNR)</p>
+<p class="small">p is the base rate. Fix PPV and FNR equal across groups; if p differs, FPR must differ.</p>
+<p class="small">A: 1 · 0.25 · 0.8 = <b>0.20</b><br>B: 0.25 · 0.25 · 0.8 = <b>0.05</b></p>
+</div>
+</div>
+<p class="body">Choosing a fairness metric is a value judgment about whose errors matter most. Write it down and justify it.</p>
+<div class="foot"><p class="src">Chouldechova, “Fair prediction with disparate impact”, Big Data, 2017; numbers constructed for this lecture</p><p class="pg"></p></div>
+<aside>Walk through group B: 20 qualified, 80 not. The model approves 16 of the 20 qualified (TPR 0.8) and 4 of the 80 unqualified (FPR 0.05), so 16 of its 20 approvals are correct (PPV 0.8). Group A has the same TPR and PPV, but its unqualified applicants are four times as likely to be wrongly approved. In a criminal-justice setting where “positive” means “high risk”, the group with the higher base rate gets four times the false accusations.</aside>
+</section>

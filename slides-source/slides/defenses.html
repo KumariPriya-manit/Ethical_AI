@@ -1,0 +1,16 @@
+<section id="defenses">
+<div class="head">
+<p class="eyebrow">DEFENCES AND THEIR LIMITS</p>
+<h2 class="title">Most defences have been broken; the survivors cost accuracy or compute</h2>
+</div>
+<table class="t anim" style="--i:1;">
+<tr class="t-head"><th style="width:22%;">Defence</th><th style="width:36%;">Idea</th><th style="width:42%;">What the literature found</th></tr>
+<tr><td>Adversarial training</td><td>Train on PGD examples (Madry et al., 2018)</td><td>Still the strongest empirical defence; several times the training cost and lower clean accuracy</td></tr>
+<tr><td>Input transforms, gradient masking</td><td>Denoise, compress or randomise inputs</td><td>Athalye, Carlini &amp; Wagner (ICML 2018): 7 of 9 ICLR 2018 defences relied on obfuscated gradients; 6 broken fully, 1 partly</td></tr>
+<tr><td>Detecting adversarial inputs</td><td>A second network flags perturbed inputs</td><td>Carlini &amp; Wagner (AISec 2017) bypassed ten detection methods</td></tr>
+<tr><td>Certified robustness</td><td>Randomised smoothing gives a provable L2 radius (Cohen et al., 2019)</td><td>Radii are small and prediction needs many noisy samples</td></tr>
+<tr><td>Standard evaluation</td><td>AutoAttack and RobustBench (Croce &amp; Hein, 2020)</td><td>Turns “we tried FGSM” into a reproducible benchmark</td></tr>
+</table>
+<div class="foot"><p class="src">Madry et al., ICLR 2018; Athalye et al., ICML 2018; Carlini &amp; Wagner, AISec 2017; Cohen et al., ICML 2019; Croce &amp; Hein, ICML 2020</p><p class="pg"></p></div>
+<aside>The responsible-AI takeaway: never claim robustness from a weak attack. If a paper or product only reports FGSM results, ask for PGD with restarts or AutoAttack. Robustness is also a fairness issue: Xu et al. (ICML 2021) found adversarial training can widen accuracy gaps between classes.</aside>
+</section>

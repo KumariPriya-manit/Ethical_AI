@@ -1,0 +1,29 @@
+<section id="xai-taxonomy">
+<div class="head">
+<p class="eyebrow">XAI → EXPLAINABILITY</p>
+<h2 class="title">An explanation answers one of three questions</h2>
+</div>
+<div class="cards3">
+<div class="card edge-b anim" style="--i:1;">
+<p class="tagb">WHERE DID IT LOOK?</p>
+<p class="ct">Saliency and Grad-CAM</p>
+<p class="cx">Local, per image. Needs the model’s gradients.</p>
+</div>
+<div class="card edge-b anim" style="--i:2;">
+<p class="tagb">WHICH INPUTS MATTERED?</p>
+<p class="ct">SHAP and LIME</p>
+<p class="cx">Local, per decision, and averaged for a global view. Works on any model.</p>
+</div>
+<div class="card edge-b anim" style="--i:3;">
+<p class="tagb">WHAT DID IT LEARN?</p>
+<p class="ct">t-SNE, probes, sparse features</p>
+<p class="cx">Global. Looks at the representation itself, including inside LLMs.</p>
+</div>
+</div>
+<div class="card edge-o anim" style="--i:4; padding:30px 36px;">
+<p class="tag">A CAUTION FROM CYNTHIA RUDIN</p>
+<p class="cx">Post-hoc explanations of a black box can be wrong about it. For high-stakes decisions, prefer a model that is interpretable by design (sparse rules, scoring systems, GAMs) when it is accurate enough.</p>
+</div>
+<div class="foot"><p class="src">Ribeiro, Singh &amp; Guestrin, KDD 2016 (LIME); Rudin, Nature Machine Intelligence, 2019</p><p class="pg"></p></div>
+<aside>Use this slide as a map for the next eight. Each method is introduced with its mathematics and then a computed example or a known pitfall. Rudin’s paper is titled “Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead”; it is a useful counterweight for students who assume every model needs a post-hoc explainer.</aside>
+</section>

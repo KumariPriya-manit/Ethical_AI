@@ -1,0 +1,46 @@
+# Responsible and Ethical Use of AI
+
+A 50-slide lecture deck by Kumari Priya. It starts with real AI failures and a guessing game for the audience, works through one technical case study (GANs and KL divergence), covers failure cases with their papers (FGSM, PGD, detector evasion, copyright, data protection, bias), then turns to trust (human oversight, Grad-CAM, SHAP, t-SNE, LLM interpretability) and to responsibility (fairness metrics, LLM-as-judge, detectors, jailbreaks, Turnitin, harmful-LLM papers, regulation in India and the EU).
+
+## Open the slides
+
+Open `index.html` in any browser. It is one self-contained file with the figures embedded.
+
+| Key | Action |
+| --- | --- |
+| → / Space | Next slide |
+| ← | Previous slide |
+| N | Show or hide speaker notes |
+| F | Full screen |
+
+You can link to a single slide with `index.html#slide-12`. To get a PDF, use the browser's Print → Save as PDF; the print style puts one slide on each page.
+
+To publish it with GitHub Pages: Settings → Pages → deploy from the `main` branch, root folder.
+
+## Folders
+
+- `index.html`: the presentation
+- `figures/`: every computed chart and image used in the deck, plus `numbers.json` with the exact values quoted on the slides
+- `code/make_figures.py`: reproduces the KL, JSD vs Wasserstein, FGSM, FGSM vs PGD, saliency sanity-check and SHAP figures
+- `code/tsne_digits.py`: reproduces the t-SNE map
+- `slides-source/`: the slide HTML and shared CSS, one file per slide, if you want to edit a slide by hand
+
+## Reproduce the figures
+
+```bash
+pip install numpy scipy scikit-learn matplotlib
+python code/make_figures.py
+python code/tsne_digits.py
+```
+
+The experiments use the scikit-learn 8×8 digits dataset (70/30 split, seed 0) and a multinomial logistic regression with 97.0% clean test accuracy. FGSM and PGD are L∞ attacks on pixels scaled to [0, 1]; PGD uses 20 steps, step size ε/4 and a random start. The SHAP example is a synthetic loan model with exact Shapley values over all 16 feature coalitions.
+
+## Before you present
+
+- Fill in the placeholders on the cover and the last slide: `[Department, Institute]`, `[Date]`, `[email]`.
+- The copyright slide marks the NYT v. Microsoft & OpenAI case as `[check current status]`.
+- The regulation slide reflects the position in December 2026. Check the dates again closer to the talk.
+
+## Main sources
+
+Goodfellow et al., NeurIPS 2014 · Goodfellow, Shlens & Szegedy, ICLR 2015 · Madry et al., ICLR 2018 · Arjovsky, Chintala & Bottou, ICML 2017 · Selvaraju et al., ICCV 2017 · Lundberg & Lee, NeurIPS 2017 · van der Maaten & Hinton, JMLR 2008 · Adebayo et al., NeurIPS 2018 · Carlini et al., USENIX Security 2021 and 2023 · Buolamwini & Gebru, FAT* 2018 · Obermeyer et al., Science 2019 · Chouldechova, Big Data 2017 · Zheng et al., NeurIPS 2023 · Kirchenbauer et al., ICML 2023 · Wei et al., NeurIPS 2023 · Zou et al., 2023 · Liang et al., Patterns 2023 · Betley et al., Nature 2026 · Hubinger et al., 2024. Each slide's footer lists the sources for that slide.

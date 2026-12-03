@@ -1,0 +1,30 @@
+<section id="llm-judge">
+<div class="head">
+<p class="eyebrow">① LLM AS JUDGE</p>
+<h2 class="title">LLM judges agree with people about as often as people agree with each other</h2>
+</div>
+<div class="row" style="gap:32px;">
+<div class="card edge-b anim" style="--i:1; flex:0 0 440px;">
+<p class="tagb">MT-BENCH AND CHATBOT ARENA</p>
+<p class="big" style="color:#2559B8;">80%+</p>
+<p class="cx">GPT-4’s agreement with human preferences, matching the agreement between human experts</p>
+<p class="tagb">Zheng et al., NeurIPS 2023</p>
+</div>
+<div class="col" style="gap:20px;">
+<div class="cards3" style="gap:20px;">
+<div class="card edge-o anim" style="--i:2; padding:26px;"><p class="tag">POSITION BIAS</p><p class="cx">Prefers whichever answer is shown first</p></div>
+<div class="card edge-o anim" style="--i:3; padding:26px;"><p class="tag">VERBOSITY BIAS</p><p class="cx">Prefers longer answers, even when padded</p></div>
+<div class="card edge-o anim" style="--i:4; padding:26px;"><p class="tag">SELF-PREFERENCE</p><p class="cx">Rates its own model family’s answers higher</p></div>
+</div>
+<p class="label">USING IT RESPONSIBLY</p>
+<ul class="bul-s">
+<li>Swap answer order and keep only verdicts that agree</li>
+<li>Give a rubric or a reference answer; ask for a reason before the score</li>
+<li>Report agreement (e.g. Cohen’s κ) against a human-labelled sample</li>
+<li>Never let a model judge its own family; a panel of judges helps</li>
+</ul>
+</div>
+</div>
+<div class="foot"><p class="src">Zheng et al., “Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena”, NeurIPS 2023; Verga et al., arXiv 2404.18796, 2024</p><p class="pg"></p></div>
+<aside>LLM-as-judge is now a standard “AI metric” for open-ended outputs where there is no single right answer. It is cheap and scalable, which is exactly why its biases matter: a biased judge silently shapes which model gets shipped. Verga et al. (“Replacing Judges with Juries”) found a panel of smaller models from different families can beat a single large judge.</aside>
+</section>

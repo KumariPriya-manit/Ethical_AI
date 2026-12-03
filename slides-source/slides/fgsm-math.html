@@ -1,0 +1,19 @@
+<section id="fgsm-math">
+<div class="head">
+<p class="eyebrow">FAST GRADIENT SIGN METHOD</p>
+<h2 class="title">FGSM takes one step uphill on the loss, in every pixel at once</h2>
+</div>
+<p class="eq anim" style="--i:1;">x_adv = clip[0,1]( x + ε · sign( ∇_x J(θ, x, y) ) )</p>
+<div class="row" style="gap:48px;">
+<div class="col">
+<p class="label">WHY SO FEW PIXELS ARE ENOUGH</p>
+<p class="small">For a linear unit, wᵀ(x + η) = wᵀx + wᵀη. Choose η = ε·sign(w): the output moves by ε·‖w‖₁, which grows with the number of input dimensions n while each pixel moves only ε. Goodfellow et al. call this the linearity hypothesis: deep nets are “too linear” to resist.</p>
+</div>
+<div class="col">
+<p class="label">IN CODE (PYTORCH)</p>
+<p class="eqs" style="background:#EDE8DD; padding:24px 28px; border-radius:16px;">x.requires_grad_(True)<br>loss = F.cross_entropy(model(x), y)<br>loss.backward()<br>x_adv = (x + eps * x.grad.sign()).clamp(0, 1)</p>
+</div>
+</div>
+<div class="foot"><p class="src">Goodfellow, Shlens &amp; Szegedy, “Explaining and Harnessing Adversarial Examples”, ICLR 2015</p><p class="pg"></p></div>
+<aside>One forward pass, one backward pass, and the attack is done: that speed is why FGSM was also proposed for adversarial training (mix FGSM examples into each batch). The sign operation makes this the steepest-ascent step under an L-infinity budget.</aside>
+</section>

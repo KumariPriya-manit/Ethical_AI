@@ -1,0 +1,21 @@
+<section id="gan-optimal">
+<div class="head">
+<p class="eyebrow">WHERE THE DIVERGENCE HIDES</p>
+<h2 class="title">With the best possible D, the GAN minimises a Jensen–Shannon divergence</h2>
+</div>
+<div class="row">
+<div class="col">
+<p class="label">STEP 1 · FIX G, SOLVE FOR D</p>
+<p class="small">For each x, maximise a·log y + b·log(1 − y), with a = p_data(x), b = p_g(x). Setting the derivative to zero gives y = a / (a + b).</p>
+<p class="eq">D*(x) = p_data(x) / ( p_data(x) + p_g(x) )</p>
+</div>
+<div class="col">
+<p class="label">STEP 2 · PLUG D* BACK IN</p>
+<p class="small">Let m = ½(p_data + p_g). Then the generator’s objective becomes</p>
+<p class="eq">C(G) = −log 4 + KL(p_data ‖ m) + KL(p_g ‖ m)<br>     = −log 4 + 2 · JSD(p_data ‖ p_g)</p>
+</div>
+</div>
+<p class="body">JSD ≥ 0 and equals 0 only when p_g = p_data, so the global minimum C(G) = −log 4 is reached exactly when the generator copies the data distribution.</p>
+<div class="foot"><p class="src">Goodfellow et al., NeurIPS 2014, Proposition 1 and Theorem 1</p><p class="pg"></p></div>
+<aside>This is the bridge to KL divergence in your notes. JSD is built from two KL terms against the mixture m. Next slide: what KL actually measures, and why its direction matters.</aside>
+</section>

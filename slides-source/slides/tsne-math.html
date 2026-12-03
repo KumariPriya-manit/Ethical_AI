@@ -1,0 +1,21 @@
+<section id="tsne-math">
+<div class="head">
+<p class="eyebrow">t-SNE · HOW IT WORKS</p>
+<h2 class="title">t-SNE is KL divergence again, between neighbourhoods in two spaces</h2>
+</div>
+<div class="row" style="gap:40px;">
+<div class="col">
+<p class="label">HIGH-DIMENSIONAL SIMILARITY</p>
+<p class="eq" style="font-size:24px;">p_j|i = exp(−‖xᵢ − xⱼ‖² / 2σᵢ²) / Σ_k≠i exp(−‖xᵢ − x_k‖² / 2σᵢ²)<br>pᵢⱼ = (p_j|i + p_i|j) / 2n</p>
+<p class="small">σᵢ is set so that each point has the same perplexity 2^H(Pᵢ), roughly its number of effective neighbours.</p>
+</div>
+<div class="col">
+<p class="label">2-D SIMILARITY (STUDENT-t)</p>
+<p class="eq" style="font-size:24px;">qᵢⱼ = (1 + ‖yᵢ − yⱼ‖²)⁻¹ / Σ_k≠l (1 + ‖y_k − y_l‖²)⁻¹</p>
+<p class="small">The heavy tail lets moderately distant points sit far apart in 2-D, which fixes the “crowding problem” of SNE.</p>
+</div>
+</div>
+<p class="eq anim" style="--i:1;">C = KL(P‖Q) = Σᵢⱼ pᵢⱼ log(pᵢⱼ / qᵢⱼ)<br>∂C/∂yᵢ = 4 Σⱼ (pᵢⱼ − qᵢⱼ)(yᵢ − yⱼ)(1 + ‖yᵢ − yⱼ‖²)⁻¹</p>
+<div class="foot"><p class="src">van der Maaten &amp; Hinton, “Visualizing Data using t-SNE”, JMLR 2008</p><p class="pg"></p></div>
+<aside>Link back to part two: t-SNE minimises the forward KL(P‖Q). Large p with small q is punished heavily, so true neighbours are kept together; small p with large q is cheap, so the distances between clusters carry little meaning. That one asymmetry explains most t-SNE pitfalls on the next slide.</aside>
+</section>

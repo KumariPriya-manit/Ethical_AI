@@ -1,0 +1,37 @@
+<section id="gan-arch">
+<div class="head">
+<p class="eyebrow">HOW IT WORKS</p>
+<h2 class="title">A generator forges, a discriminator inspects, and both improve</h2>
+</div>
+<div class="fadein" style="position:relative; width:1664px; height:500px;">
+<div class="card" style="position:absolute; left:0px; top:250px; width:270px; height:150px; padding:24px 28px; gap:8px; justify-content:center;">
+<p class="ct">Noise z</p><p class="cx">z ~ N(0, I)</p>
+</div>
+<div class="card edge-o" style="position:absolute; left:350px; top:230px; width:300px; height:190px; padding:24px 28px; gap:8px; justify-content:center;">
+<p class="ct">Generator G</p><p class="cx">parameters θ_G maps z to an image</p>
+</div>
+<div class="card" style="position:absolute; left:730px; top:250px; width:270px; height:150px; padding:24px 28px; gap:8px; justify-content:center;">
+<p class="tag">FAKE</p><p class="cx">G(z) ~ p_g</p>
+</div>
+<div class="card" style="position:absolute; left:730px; top:20px; width:270px; height:150px; padding:24px 28px; gap:8px; justify-content:center;">
+<p class="tagb">REAL</p><p class="cx">x ~ p_data</p>
+</div>
+<div class="card edge-b" style="position:absolute; left:1080px; top:110px; width:300px; height:190px; padding:24px 28px; gap:8px; justify-content:center;">
+<p class="ct">Discriminator D</p><p class="cx">parameters θ_D outputs D(·) in (0, 1)</p>
+</div>
+<div class="card" style="position:absolute; left:1460px; top:145px; width:204px; height:120px; padding:20px 24px; gap:6px; justify-content:center;">
+<p class="ct">P(real)</p>
+</div>
+<x-connector x1="270" y1="325" x2="350" y2="325" head="end" style="color:#4A5263; border-width:3px;"></x-connector>
+<x-connector x1="650" y1="325" x2="730" y2="325" head="end" style="color:#4A5263; border-width:3px;"></x-connector>
+<x-connector x1="1000" y1="325" x2="1080" y2="250" route="hv" head="end" style="color:#A6441A; border-width:3px;"></x-connector>
+<x-connector x1="1000" y1="95" x2="1080" y2="160" route="hv" head="end" style="color:#2559B8; border-width:3px;"></x-connector>
+<x-connector x1="1380" y1="205" x2="1460" y2="205" head="end" style="color:#4A5263; border-width:3px;"></x-connector>
+<x-connector x1="1230" y1="300" x2="500" y2="470" route="vh" head="none" style="color:#A6441A; border-width:3px; border-style:dashed;"></x-connector>
+<x-connector x1="500" y1="470" x2="500" y2="420" head="end" style="color:#A6441A; border-width:3px; border-style:dashed;"></x-connector>
+<p class="small" style="position:absolute; left:560px; top:430px; width:640px;">Gradient of D’s verdict flows back into G</p>
+</div>
+<p class="body">D is trained to tell real from fake. G is trained to make D wrong. If both have enough capacity, the game ends with p_g = p_data and D(x) = ½ everywhere.</p>
+<div class="foot"><p class="src">Goodfellow et al., NeurIPS 2014</p><p class="pg"></p></div>
+<aside>Analogy: G is a counterfeiter, D is the bank teller. Each round the teller sees real notes and counterfeit ones; the counterfeiter only learns through the teller’s reaction (the gradient). Point at the dashed line: G never sees real data directly, only the gradient through D. That indirectness is why GAN training is unstable, as the next slides show.</aside>
+</section>

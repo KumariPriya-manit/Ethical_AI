@@ -1,0 +1,21 @@
+<section id="fgsm-vs-pgd">
+<div class="head">
+<p class="eyebrow">FGSM VS PGD · COMPUTED FOR THIS LECTURE</p>
+<h2 class="title">Accuracy collapses as the budget grows, and PGD always hits harder</h2>
+</div>
+<div class="row" style="gap:40px; align-items:center;">
+<img class="fig anim" style="width:1100px; height:519px;" src="/_blob/649e9d8fdfb6c91d241647e3fa599f2d" alt="Line chart of test accuracy against perturbation budget epsilon from 0 to 0.3. FGSM in blue and PGD in orange both fall from 97% to near 0%, with PGD slightly lower at every epsilon.">
+<div class="col" style="gap:20px;">
+<table class="t">
+<tr class="t-head"><th>ε</th><th>FGSM</th><th>PGD</th></tr>
+<tr><td>0</td><td>97.0%</td><td>97.0%</td></tr>
+<tr><td>0.10</td><td>63.7%</td><td>61.5%</td></tr>
+<tr><td>0.15</td><td>30.4%</td><td>25.4%</td></tr>
+<tr><td>0.20</td><td>8.7%</td><td>4.3%</td></tr>
+</table>
+<p class="small">On this linear model the loss is almost linear in x, so one FGSM step is nearly optimal and the gap is small. On deep networks the gap is large: models trained only against FGSM can still fall to PGD.</p>
+</div>
+</div>
+<div class="foot"><p class="src">Same digits model as the previous slide; PGD with 20 steps, α = ε/4, random start; 540 test images</p><p class="pg"></p></div>
+<aside>Be honest with the audience about the size of the gap here: a logistic regression is the friendliest case for FGSM. The point of the comparison is the shape: both curves fall steeply, and the multi-step attack is never weaker. In Madry et al.’s experiments on deep nets, the difference between one-step and multi-step attacks is the reason PGD became the standard evaluation.</aside>
+</section>

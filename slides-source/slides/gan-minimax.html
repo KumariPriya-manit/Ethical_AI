@@ -1,0 +1,23 @@
+<section id="gan-minimax">
+<div class="head">
+<p class="eyebrow">THE OBJECTIVE</p>
+<h2 class="title">Training is a two-player minimax game</h2>
+</div>
+<p class="eq anim" style="--i:1;">min_G max_D V(D, G) = E_x∼p_data[ log D(x) ] + E_z∼p_z[ log(1 − D(G(z))) ]</p>
+<div class="cards3">
+<div class="card edge-b anim" style="--i:2;">
+<p class="tagb">D’S STEP</p>
+<p class="cx">Ascend V. This is binary cross-entropy: label 1 for real x, label 0 for G(z).</p>
+</div>
+<div class="card edge-o anim" style="--i:3;">
+<p class="tag">G’S STEP</p>
+<p class="cx">Early in training D rejects fakes easily, so log(1 − D(G(z))) is flat. In practice G maximises log D(G(z)) instead: the non-saturating loss.</p>
+</div>
+<div class="card anim" style="--i:4;">
+<p class="tag">ALGORITHM 1</p>
+<p class="cx">Alternate: k gradient steps on D, then one on G. The original paper used k = 1 with minibatch SGD and momentum.</p>
+</div>
+</div>
+<div class="foot"><p class="src">Goodfellow et al., NeurIPS 2014, Eq. 1 and Algorithm 1</p><p class="pg"></p></div>
+<aside>Read the equation from the inside out. First term: D should give high probability to real data. Second term: D should give low probability to generated data; G wants the opposite. The non-saturating trick is a good example of the theory and practice diverging: the game is the same in the fixed point, but the gradients are very different early in training.</aside>
+</section>

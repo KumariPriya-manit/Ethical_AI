@@ -1,0 +1,32 @@
+<section id="adv-intro">
+<div class="head">
+<p class="eyebrow">ADVERSARIAL EXAMPLES</p>
+<h2 class="title">A change too small to see can flip a confident prediction</h2>
+</div>
+<div class="cards" style="align-items:center; gap:24px;">
+<div class="card edge-b anim" style="--i:1; align-items:center;">
+<p class="big" style="color:#2559B8;">57.7%</p>
+<p class="ct">“panda”</p>
+<p class="cx">original image</p>
+</div>
+<p class="statement" style="flex:0 0 auto;">+</p>
+<div class="card anim" style="--i:2; align-items:center;">
+<p class="big" style="color:#1B2233;">ε = 0.007</p>
+<p class="ct">sign of the gradient</p>
+<p class="cx">invisible noise pattern</p>
+</div>
+<p class="statement" style="flex:0 0 auto;">=</p>
+<div class="card edge-o anim" style="--i:3; align-items:center;">
+<p class="big">99.3%</p>
+<p class="ct">“gibbon”</p>
+<p class="cx">same-looking image</p>
+</div>
+</div>
+<div class="cards3">
+<div class="card" style="padding:24px 28px;"><p class="tag">THREAT MODEL</p><p class="cx">White-box: attacker sees gradients. Black-box: only queries or a substitute model.</p></div>
+<div class="card" style="padding:24px 28px;"><p class="tag">GOAL</p><p class="cx">Untargeted: any wrong label. Targeted: a label the attacker chooses.</p></div>
+<div class="card" style="padding:24px 28px;"><p class="tag">BUDGET</p><p class="cx">‖δ‖_p ≤ ε, usually L∞ (max per-pixel change) or L2.</p></div>
+</div>
+<div class="foot"><p class="src">Szegedy et al., ICLR 2014; Goodfellow, Shlens &amp; Szegedy, ICLR 2015 (GoogLeNet on ImageNet, Fig. 1)</p><p class="pg"></p></div>
+<aside>The panda example is Figure 1 of the FGSM paper. The perturbation has magnitude 0.007 per pixel, which is below the 8-bit quantisation step of most images, yet the network moves from 57.7% panda to 99.3% gibbon. Szegedy et al. first reported the phenomenon a year earlier and also showed that adversarial examples transfer between models trained separately.</aside>
+</section>

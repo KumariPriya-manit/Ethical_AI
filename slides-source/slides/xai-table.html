@@ -1,0 +1,18 @@
+<section id="xai-table">
+<div class="head">
+<p class="eyebrow">XAI · PAPERS AT A GLANCE</p>
+<h2 class="title">Every explanation method has a known way to mislead</h2>
+</div>
+<table class="t anim" style="--i:1;">
+<tr class="t-head"><th style="width:16%;">Method</th><th style="width:24%;">Paper</th><th style="width:26%;">Answers</th><th style="width:34%;">Known pitfall</th></tr>
+<tr><td>Grad-CAM</td><td>Selvaraju et al., ICCV 2017</td><td>Where in the image</td><td>Coarse maps; guided variant fails sanity checks</td></tr>
+<tr><td>LIME</td><td>Ribeiro et al., KDD 2016</td><td>Local linear surrogate</td><td>Unstable across runs; can be fooled</td></tr>
+<tr><td>SHAP</td><td>Lundberg &amp; Lee, NeurIPS 2017</td><td>How much each feature</td><td>Not causal; a biased model can hide from it</td></tr>
+<tr><td>t-SNE</td><td>van der Maaten &amp; Hinton, JMLR 2008</td><td>Structure of a representation</td><td>Sizes and distances are not meaningful</td></tr>
+<tr><td>SAE features</td><td>Templeton et al., 2024</td><td>Concepts inside an LLM</td><td>Partial coverage; costly to train</td></tr>
+<tr><td>Chain of thought</td><td>Wei et al., NeurIPS 2022</td><td>The model’s own account</td><td>Can be unfaithful (Turpin et al., 2023)</td></tr>
+</table>
+<p class="small">Slack et al. (AIES 2020) built classifiers that behaved in a biased way on real inputs yet looked fair to LIME and SHAP.</p>
+<div class="foot"><p class="src">Papers as listed; Slack, Hilgard, Jia, Singh &amp; Lakkaraju, “Fooling LIME and SHAP”, AIES 2020</p><p class="pg"></p></div>
+<aside>Summary slide for part four. Slack et al. is the key warning: because LIME and SHAP probe the model with perturbed inputs that look unlike real data, a model can detect those probes and behave innocently only for them. Explanations are evidence, not proof; pair them with the metrics in part five.</aside>
+</section>

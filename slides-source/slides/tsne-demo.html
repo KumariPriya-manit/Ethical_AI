@@ -1,0 +1,22 @@
+<section id="tsne-demo">
+<div class="head">
+<p class="eyebrow">t-SNE · COMPUTED FOR THIS LECTURE</p>
+<h2 class="title">t-SNE shows structure the labels never told it about</h2>
+</div>
+<div class="row" style="gap:48px; align-items:center;">
+<img class="fig anim" style="width:700px; height:540px;" src="/_blob/af146a63b28c80756512e428c6c90258" alt="t-SNE map of 1,797 handwritten digits in ten labelled clusters. Digit 1 in blue appears in three separate groups; digit 8 in orange sits in the centre next to 1, 3 and 5; other digits are grey.">
+<div class="col" style="gap:18px;">
+<p class="small">1,797 digits, 64 dimensions, perplexity 30, PCA initialisation. Labels were used only to colour the plot.</p>
+<ul class="bul-s">
+<li><span class="hlb">“1”</span> splits into three groups: different ways of writing a one</li>
+<li><span class="hl">“8”</span> sits in the middle, beside 1, 3 and 5, the classes it is most often confused with</li>
+</ul>
+<div class="card edge-o" style="padding:26px 30px;">
+<p class="tag">DO NOT READ INTO IT</p>
+<p class="cx">Cluster sizes and gaps between clusters mean little; a new perplexity can redraw the picture; even random noise can form clusters. Never base a claim about groups of people on t-SNE distances.</p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="src">scikit-learn digits; Wattenberg, Viégas &amp; Johnson, “How to Use t-SNE Effectively”, Distill, 2016</p><p class="pg"></p></div>
+<aside>Responsible use of t-SNE in auditing: project the embeddings of a production model and colour by error. A tight cluster of errors often reveals a subgroup the model handles badly, which you then confirm with proper metrics. The plot finds the question; it does not answer it.</aside>
+</section>

@@ -1,0 +1,19 @@
+<section id="saliency-demo">
+<div class="head">
+<p class="eyebrow">SANITY CHECK · COMPUTED FOR THIS LECTURE</p>
+<h2 class="title">An explanation must change when the model changes</h2>
+</div>
+<div class="row" style="gap:48px; align-items:center;">
+<img class="fig anim" style="width:760px; height:566px;" src="/_blob/c80fa3a957a567cb24166794eba4e985" alt="Grid of four digits (0, 2, 4, 7). Top row: inputs. Middle row: input-times-gradient maps from the trained model. Bottom row: the same maps from a model with random weights, which look different. Orange marks evidence for the class, blue against.">
+<div class="col" style="gap:20px;">
+<p class="small"><b>Middle row:</b> input × gradient for the predicted class on our digits model. For a linear model the gradient is the weight row w_c, so the map is x ⊙ w_c, the simplest relative of Grad-CAM. Orange is evidence for the class, blue against.</p>
+<p class="small"><b>Bottom row:</b> the same method on a model with random weights. The maps change, so this method passes the test.</p>
+<div class="card edge-o" style="padding:26px 30px;">
+<p class="tag">ADEBAYO ET AL., NEURIPS 2018</p>
+<p class="cx">Some popular maps (guided backprop, guided Grad-CAM) looked almost the same for trained and random models: they acted like edge detectors. Plain gradients and Grad-CAM passed.</p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="src">Experiment: scikit-learn digits, logistic regression; Adebayo et al., “Sanity Checks for Saliency Maps”, NeurIPS 2018</p><p class="pg"></p></div>
+<aside>The model-randomisation test is simple: re-initialise the weights and recompute the explanation. If the map barely changes, it is describing the input, not the model, and it cannot tell you whether the model is right for the right reason. Ask students to run this test on any explanation method they plan to use in a project.</aside>
+</section>
