@@ -1,7 +1,10 @@
 <section id="gan-divider" class="dark" style="justify-content:center; gap:32px;">
+<div style="display:flex; flex-direction:row; align-items:center; gap:56px;">
+<div style="display:flex; flex-direction:column; gap:32px; flex:1 1 0;">
 <p class="divnum anim">02 · CASE STUDY</p>
-<h1 class="display anim" style="--i:1; max-width:1400px;">Generative Adversarial Networks</h1>
-<p class="lede anim" style="--i:2; max-width:1200px;">How two networks trained against each other learn to produce convincing fakes, and why the choice of divergence (KL, JS, Wasserstein) decides whether training works.</p>
+<h1 class="display anim" style="--i:1;">Generative Adversarial Networks</h1>
+</div>
+</div>
 <div class="foot"><p class="src">Goodfellow et al., “Generative Adversarial Nets”, NeurIPS 2014</p><p class="pg"></p></div>
-<aside>We use the GAN as the technical case study because it connects to almost every ethical issue later: deepfakes, adversarial examples (same gradient trick), detectors, and even t-SNE, which also minimises a KL divergence.</aside>
+<aside>We use the GAN as the technical case study because it connects to almost every ethical issue later: deepfakes, adversarial examples (same gradient trick), detectors, and even t-SNE, which also minimises a KL divergence. The picture is a plain fully connected network that squeezes six inputs down to two numbers and expands them back to six. Keep that shape in mind: a GAN generator does the second half of this, turning a small random code into a full image.</aside>
 </section>

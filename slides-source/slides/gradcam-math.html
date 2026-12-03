@@ -16,11 +16,11 @@
 </div>
 <div class="row" style="gap:40px;">
 <div class="col">
-<p class="eq">αₖᶜ = (1/Z) Σᵢ Σⱼ ∂yᶜ / ∂Aᵏᵢⱼ</p>
+<div style="background:#EDE8DD; border-left:6px solid #F2895A; border-radius:16px; padding:16px 28px; display:flex; flex-direction:row; justify-content:center;"><img src="/_blob/aeafbbdaaf21a479aebe0bef3c527ab1" alt="α_k^c = (1/Z) Σ_i Σ_j ∂y^c / ∂A^k_ij" style="width:290px; height:97px;"></div>
 <p class="small">Global-average-pool the gradient of class score yᶜ over each map k: how important is channel k for class c?</p>
 </div>
 <div class="col">
-<p class="eq">L_Grad-CAMᶜ = ReLU( Σₖ αₖᶜ Aᵏ )</p>
+<div style="background:#EDE8DD; border-left:6px solid #F2895A; border-radius:16px; padding:16px 28px; display:flex; flex-direction:row; justify-content:center;"><img src="/_blob/8e045fb9438170d7400a46fdfbe37df7" alt="L^c_Grad-CAM = ReLU( Σ_k α_k^c A^k )" style="width:446px; height:87px;"></div>
 <p class="small">Keep only positive evidence. The map is coarse (14×14 for VGG-16), so Guided Grad-CAM multiplies it with pixel-level gradients.</p>
 </div>
 </div>

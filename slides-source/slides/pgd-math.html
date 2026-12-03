@@ -3,11 +3,11 @@
 <p class="eyebrow">PROJECTED GRADIENT DESCENT</p>
 <h2 class="title">PGD repeats small FGSM steps and projects back into the ε-ball</h2>
 </div>
-<p class="eq anim" style="--i:1;">x⁰ = x + U(−ε, ε)<br>xᵗ⁺¹ = Π_B∞(x, ε) ( xᵗ + α · sign( ∇_x J(θ, xᵗ, y) ) )</p>
+<div class="anim" style="--i:1; background:#EDE8DD; border-left:6px solid #F2895A; border-radius:16px; padding:16px 28px; display:flex; flex-direction:row; justify-content:center;"><img src="/_blob/b6ccffe81fa80cbb44cd93f07663c135" alt="x^0 = x + U(−ε, ε); x^(t+1) = projection onto B_∞(x, ε) of ( x^t + α · sign( ∇_x J(θ, x^t, y) ) )" style="width:628px; height:117px;"></div>
 <div class="row" style="gap:48px;">
 <div class="col">
 <p class="label">THE ROBUST-OPTIMISATION VIEW</p>
-<p class="eq" style="font-size:24px;">min_θ E_(x,y) [ max_‖δ‖∞≤ε L(θ, x + δ, y) ]</p>
+<div style="background:#EDE8DD; border-left:6px solid #F2895A; border-radius:16px; padding:16px 28px; display:flex; flex-direction:row; justify-content:center;"><img src="/_blob/dd631f00bbec94ee1a23c46e4a7243ed" alt="min over θ of E over (x, y) of [ max over ‖δ‖_∞ ≤ ε of L(θ, x + δ, y) ]" style="width:452px; height:77px;"></div>
 <p class="small">The inner max is the attack (PGD). The outer min is adversarial training. Madry et al. argue PGD is the strongest first-order adversary, so a model that resists it resists first-order attacks generally.</p>
 </div>
 <div class="col">

@@ -1,10 +1,10 @@
 # Responsible and Ethical Use of AI
 
-A 50-slide lecture deck by Kumari Priya. It starts with real AI failures and a guessing game for the audience, works through one technical case study (GANs and KL divergence), covers failure cases with their papers (FGSM, PGD, detector evasion, copyright, data protection, bias), then turns to trust (human oversight, Grad-CAM, SHAP, t-SNE, LLM interpretability) and to responsibility (fairness metrics, LLM-as-judge, detectors, jailbreaks, Turnitin, harmful-LLM papers, regulation in India and the EU).
+A 51-slide lecture deck by Kumari Priya. It starts with real AI failures and a guessing game for the audience, works through one technical case study (GANs and KL divergence), covers failure cases with their papers (FGSM, PGD, detector evasion, copyright, data protection, bias), then turns to trust (human oversight, Grad-CAM, SHAP, t-SNE, LLM interpretability) and to responsibility (fairness metrics, LLM-as-judge, detectors, jailbreaks, Turnitin, harmful-LLM papers, regulation in India and the EU).
 
 ## Open the slides
 
-Open `index.html` in any browser. It is one self-contained file with the figures embedded.
+Open `index.html` in any browser. It loads its pictures and videos from the `media/` folder, so keep the two together. Videos that play by themselves are muted; the news clip on slide 6 plays on click with sound. Click-to-reveal steps (for example the stamps on slides 7 and 8) appear one at a time with → or Space.
 
 | Key | Action |
 | --- | --- |
@@ -20,9 +20,12 @@ To publish it with GitHub Pages: Settings → Pages → deploy from the `main` b
 ## Folders
 
 - `index.html`: the presentation
+- `media/`: every picture, typeset equation and video the slides use
 - `figures/`: every computed chart and image used in the deck, plus `numbers.json` with the exact values quoted on the slides
 - `code/make_figures.py`: reproduces the KL, JSD vs Wasserstein, FGSM, FGSM vs PGD, saliency sanity-check and SHAP figures
 - `code/tsne_digits.py`: reproduces the t-SNE map
+- `code/gan_olivetti_train.py`: trains the small GAN on the Olivetti faces whose samples and training run appear on the GAN slides (needs `jax`, `optax` and a clone of `lloydmeta/olivetti-png`)
+- `code/gan_training_video.py`, `code/kl_animation.py`, `code/jsd_anim_*.py`: render the GAN-training, KL and Jensen–Shannon animations
 - `slides-source/`: the slide HTML and shared CSS, one file per slide, if you want to edit a slide by hand
 
 ## Reproduce the figures

@@ -3,21 +3,35 @@
 <p class="eyebrow">THE OBJECTIVE</p>
 <h2 class="title">Training is a two-player minimax game</h2>
 </div>
-<p class="eq anim" style="--i:1;">min_G max_D V(D, G) = E_x∼p_data[ log D(x) ] + E_z∼p_z[ log(1 − D(G(z))) ]</p>
-<div class="cards3">
-<div class="card edge-b anim" style="--i:2;">
-<p class="tagb">D’S STEP</p>
-<p class="cx">Ascend V. This is binary cross-entropy: label 1 for real x, label 0 for G(z).</p>
+<div style="display:flex; flex-direction:column; gap:24px;">
+<div style="position:relative; width:1664px; height:520px;">
+<svg class="fadein" width="1664" height="520" viewBox="0 0 1664 520" style="--i:2; position:absolute; left:0px; top:0px; width:1664px; height:520px;"><rect x="0" y="0" width="536" height="520" rx="20" fill="#EDE8DD"/><rect x="564" y="0" width="536" height="520" rx="20" fill="#EDE8DD"/><rect x="1128" y="0" width="536" height="520" rx="20" fill="#EDE8DD"/><rect x="0" y="0" width="536" height="6" fill="#2559B8"/><rect x="564" y="0" width="536" height="6" fill="#F2895A"/><rect x="1128" y="0" width="536" height="6" fill="#F2895A"/><circle cx="190" cy="185" r="11" fill="#0084B4"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M0 0 L38 55 L110 77 L190 85 L208 5"/></circle><circle cx="190" cy="405" r="11" fill="#D0127F"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M0 0 L38 -85 L110 -110 L190 -115 L208 -10"/></circle><circle cx="671.7" cy="154.2" r="12" fill="#D0127F" stroke="#FFFFFF" stroke-width="3"><animateMotion dur="3s" begin="0s" repeatCount="indefinite" path="M0 0 L13.7 23.5 L27.4 37.4 L41.1 47.3 L54.8 55.0 L68.6 61.3 L82.3 66.6 L96.0 71.2 L109.7 75.3 L123.4 78.9 L137.1 82.2 L150.8 85.2 L164.5 88.0 L178.2 90.6 L192.0 93.0 L205.7 95.2 L219.4 97.3 L233.1 99.3 L246.8 101.1 L260.5 102.9 L274.2 104.6 L287.9 106.2"/></circle><circle cx="671.7" cy="271.6" r="12" fill="#2559B8" stroke="#FFFFFF" stroke-width="3"><animateMotion dur="3s" begin="0s" repeatCount="indefinite" path="M0 0 L6.7 0.6 L13.4 1.2 L20.1 1.8"/></circle><circle cx="1270" cy="170" r="11" fill="#121826"><animateMotion dur="6s" begin="0s" repeatCount="indefinite" path="M0 0 L252 0 L252 210 L0 210 L0 0"/></circle></svg>
+<p class="anim" style="--i:2; position:absolute; left:28px; top:26px; width:480px; margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#2559B8;">D’S STEP · ascend V</p>
+<p class="anim" style="--i:3; position:absolute; left:592px; top:26px; width:480px; margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#A6441A;">G’S STEP · descend</p>
+<p class="anim" style="--i:4; position:absolute; left:1156px; top:26px; width:480px; margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#A6441A;">ALGORITHM 1 · alternate</p>
+<p class="anim" style="--i:2; position:absolute; left:190px; top:128px; width:210px; margin:0; font-size:24px; color:#4A5263; text-align:center;">binary classifier</p>
+<img class="anim" src="/_blob/e7a00117eed821f6ddaccde3811459bf" alt="Real face x from the Olivetti dataset, blue frame" style="--i:2; position:absolute; left:40px; top:110px; width:150px; height:150px;">
+<img class="anim" src="/_blob/ae149e26eae4bab7eb5e3cdf96254c32" alt="Fake face G(z) from a small GAN, pink frame" style="--i:2; position:absolute; left:40px; top:330px; width:150px; height:150px;">
+<img class="anim" src="/_blob/ae0e29835e9950dcc519745b0224c337" alt="Discriminator D: a blue trapezoid network narrowing to one output" style="--i:2; position:absolute; left:210px; top:180px; width:180px; height:195px;">
+<p class="anim" style="--i:2; position:absolute; left:400px; top:150px; width:130px; margin:0; font-size:26px; font-weight:700; line-height:1.25; color:#0084B4;">real<br>→ label 1</p>
+<p class="anim" style="--i:2; position:absolute; left:400px; top:380px; width:130px; margin:0; font-size:26px; font-weight:700; line-height:1.25; color:#D0127F;">fake<br>→ label 0</p>
+<x-connector class="fadein" x1="190" y1="185" x2="226" y2="240" head="end" style="--i:2; color:#0084B4; border-width:4px;"></x-connector>
+<x-connector class="fadein" x1="190" y1="405" x2="226" y2="320" head="end" style="--i:2; color:#D0127F; border-width:4px;"></x-connector>
+<x-connector class="fadein" x1="380" y1="268" x2="396" y2="192" head="end" style="--i:2; color:#4A5263; border-width:3px;"></x-connector>
+<x-connector class="fadein" x1="380" y1="292" x2="396" y2="380" head="end" style="--i:2; color:#4A5263; border-width:3px;"></x-connector>
+<img class="anim" src="/_blob/481a562f24f72746ea976099bba42f76" alt="Plot of G's loss against D(G(z)) from 0 to 1. The saturating loss log(1 − D(G(z))), dashed blue, is almost flat near 0 and drops steeply near 1. The non-saturating loss −log D(G(z)), solid pink, is very steep near 0 and flattens near 1. The region D(G(z)) below 0.12 is shaded as early training." style="--i:3; position:absolute; left:584px; top:90px; width:496px; height:412px;">
+<p class="anim" style="--i:3; position:absolute; left:730px; top:385px; width:300px; margin:0; font-size:24px; font-weight:600; color:#2559B8;">flat: almost no gradient</p>
+<x-connector class="fadein" x1="735" y1="388" x2="690" y2="279" head="end" style="--i:3; color:#2559B8; border-width:3px;"></x-connector>
+<div class="glowD" style="--i:4; position:absolute; left:1160px; top:110px; width:220px; height:120px; box-sizing:border-box; background:#FFFFFF; border:3px solid #0084B4; border-radius:16px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px;"><p style="margin:0; font-size:30px; font-weight:700; color:#121826;">k steps on D</p><p style="margin:0; font-size:24px; color:#4A5263;">ascend V</p></div>
+<div class="glowG" style="--i:4; position:absolute; left:1412px; top:110px; width:220px; height:120px; box-sizing:border-box; background:#FFFFFF; border:3px solid #D0127F; border-radius:16px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px;"><p style="margin:0; font-size:30px; font-weight:700; color:#121826;">1 step on G</p><p style="margin:0; font-size:24px; color:#4A5263;">non-saturating</p></div>
+<x-connector class="fadein" x1="1380" y1="170" x2="1412" y2="170" head="end" style="--i:4; color:#4A5263; border-width:3px;"></x-connector>
+<x-connector class="fadein" x1="1522" y1="230" x2="1270" y2="380" route="vh" head="none" style="--i:4; color:#4A5263; border-width:3px;"></x-connector>
+<x-connector class="fadein" x1="1270" y1="380" x2="1270" y2="232" head="end" style="--i:4; color:#4A5263; border-width:3px;"></x-connector>
+<p class="anim" style="--i:4; position:absolute; left:1156px; top:400px; width:480px; margin:0; font-size:26px; font-weight:600; color:#121826; text-align:center;">repeat on every minibatch</p>
+<p class="anim" style="--i:4; position:absolute; left:1156px; top:450px; width:480px; margin:0; font-size:24px; color:#4A5263; text-align:center;">the original paper used k = 1</p>
 </div>
-<div class="card edge-o anim" style="--i:3;">
-<p class="tag">G’S STEP</p>
-<p class="cx">Early in training D rejects fakes easily, so log(1 − D(G(z))) is flat. In practice G maximises log D(G(z)) instead: the non-saturating loss.</p>
+<div class="anim" style="--i:1;background:#EDE8DD;border-left:6px solid #F2895A;border-radius:16px;padding:14px 28px;display:flex;flex-direction:row;justify-content:center"><img src="/_blob/52b57213a801d30101216aa4f111b4c9" alt="min over G, max over D of V(D, G) = E over x from p_data of log D(x) + E over z from p_z of log(1 − D(G(z)))" style="width:1058px; height:69px;"></div>
 </div>
-<div class="card anim" style="--i:4;">
-<p class="tag">ALGORITHM 1</p>
-<p class="cx">Alternate: k gradient steps on D, then one on G. The original paper used k = 1 with minibatch SGD and momentum.</p>
-</div>
-</div>
-<div class="foot"><p class="src">Goodfellow et al., NeurIPS 2014, Eq. 1 and Algorithm 1</p><p class="pg"></p></div>
-<aside>Read the equation from the inside out. First term: D should give high probability to real data. Second term: D should give low probability to generated data; G wants the opposite. The non-saturating trick is a good example of the theory and practice diverging: the game is the same in the fixed point, but the gradients are very different early in training.</aside>
+<div class="foot"><p class="src">Goodfellow et al., NeurIPS 2014, Eq. 1 and Algorithm 1 · faces: Olivetti dataset and a small GAN trained on it</p><p class="pg"></p></div>
+<aside>Read the equation from the inside out. First term: D should give high probability to real data. Second term: D should give low probability to generated data; G wants the opposite. The diagram has three panels. Left: D is just a binary classifier, real faces get label 1 and fakes get label 0, so its step is ordinary cross-entropy training. Middle: the two losses G could minimise, plotted against D(G(z)). Early in training D(G(z)) is close to 0, the shaded strip, and there the dashed saturating curve is almost flat, so G gets almost no gradient. The solid non-saturating curve is steepest exactly there, which is why practice uses it. Right: Algorithm 1 is a loop, k steps on D then one on G, for every minibatch. In Present mode the diagram moves. On the left, a blue dot carries a real face and a pink dot a fake one through D to their labels. In the middle, two balls start at the same place in the shaded strip and each takes the same number of steps: the pink ball on the non-saturating curve races away because the slope is steep, while the blue ball on the dashed saturating curve barely moves, which is the vanishing-gradient problem made visible. On the right, a dot runs the training loop; the D box glows while D trains and the G box glows when G takes its step. The non-saturating trick is a good example of the theory and practice diverging: the game is the same in the fixed point, but the gradients are very different early in training.</aside>
 </section>
