@@ -1,6 +1,5 @@
 <section id="fgsm-vs-pgd">
 <div class="head">
-<p class="eyebrow">FGSM VS PGD · REAL MEDICAL AI</p>
 <h2 class="title">Accuracy collapses as the budget grows, and PGD always hits harder</h2>
 </div>
 <div class="row" style="gap:40px; align-items:center;">
@@ -13,6 +12,5 @@
 </div>
 </div>
 <div class="anim" style="--i:3;display:flex;flex-direction:row;align-items:center;gap:20px;background:#EDE8DD;border-left:6px solid #F2895A;border-radius:14px;padding:12px 24px;translate:0 -23px"><p style="margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#121826;">WHY</p><p style="margin:0; font-size:26px; color:#121826;"><span style="color:#2559B8; font-weight:700;">FGSM</span> takes one big step in the gradient’s direction. <span style="color:#E87846; font-weight:700;">PGD</span> takes many small steps and re-checks the gradient each time, so it finds weak spots that one step misses.</p></div>
-<div class="foot"><p class="pg" style="transform:translate(-51px, 48px)"></p></div>
 <aside>Left, a real deep chest X-ray classifier from Ma et al. (Pattern Recognition 2021, Table 3, the 2-class model): 94.0% accurate on clean images. With a budget of only 0.3/255 per pixel, FGSM leaves 16.3% and PGD 0.6%; at 1/255, FGSM leaves 1.9% and PGD 0.0%. These are the paper’s published numbers; the chart has only these three budgets because those are the ones the paper reports in a table. For comparison, our own digits model fell more slowly (FGSM / PGD: 63.7 / 61.5% at ε = 0.10, 8.7 / 4.3% at 0.20) because a linear model is the friendliest case for FGSM. Right, the real-world version on a deep network: Ma and colleagues attacked a dermoscopy (skin-lesion) classifier with white-box L-infinity attacks of only ε = 1/255, a change of one grey level per pixel. Clean accuracy was 87.6%; one-step FGSM brought it to 30.0%; multi-step PGD brought it to 0.4%. Their fundoscopy and chest X-ray models fell to 0% under PGD. The motivation comes from Finlayson, Beam, Kohane and colleagues at Harvard, who used PGD on retina, chest X-ray and skin models and argued in Science that such attacks could be used for insurance fraud, for example making a benign mole read as malignant to justify a claim. The lesson in both panels: a defence tested only against FGSM can look strong and still fall to PGD, which is why PGD became the standard evaluation after Madry et al. The skin picture in the animation is drawn, not a patient image.</aside>
 </section>

@@ -1,6 +1,5 @@
 <section id="xai-table" style="justify-content:flex-start; gap:24px; background:#f6f3ec">
 <div class="head">
-<p class="eyebrow">XAI · TRUST CHECKLIST</p>
 <h2 class="title" style="color:#121826;">Six checks <span style="color:#C62828;">before you trust an explanation</span></h2>
 </div>
 <table class="t anim" style="--i:1;">
@@ -13,6 +12,6 @@
 <tr><td><b>By design</b></td><td>Could a clear model do the job?</td><td>Scorecards and rule lists often <span style="color:#C62828;">match black boxes</span> on tabular data</td><td><a href="https://arxiv.org/abs/1811.10154" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Rudin, NMI 2019</a></td></tr>
 </table>
 <div class="anim" style="--i:2; background:#FFF5F5; border:3px solid #C62828; border-radius:18px; padding:12px 24px;"><p style="margin:0; font-size:26px; line-height:1.3; color:#121826;"><b style="color:#C62828;">Rule of thumb:</b> an explanation is evidence, not proof. Test it like a model, and keep a human who can override.</p></div>
-<div class="foot"><p class="src" style="color:#121826;">Papers linked in the table · <a href="https://arxiv.org/abs/1702.08608" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Doshi-Velez &amp; Kim, “Towards a Rigorous Science of Interpretable Machine Learning”, 2017</a></p><p class="pg" style="color:#121826;"></p></div>
+<div class="foot"><p class="src" style="color:#121826;">Papers linked in the table · <a href="https://arxiv.org/abs/1702.08608" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Doshi-Velez &amp; Kim, “Towards a Rigorous Science of Interpretable Machine Learning”, 2017</a></p></div>
 <aside>Summary of part four as a checklist students can apply to any project. The first two rows come from our own experiments on the Grad-CAM slides. Slack et al. showed the fooling attack: LIME and SHAP probe the model with perturbed inputs that look unlike real data, so a model can detect those probes and behave innocently only for them. Turpin et al. showed that a model's own reasoning can leave out the real cause. Bansal et al. showed that explanations can increase over-reliance, so the human check must be designed, not assumed. Doshi-Velez and Kim argue that interpretability should be evaluated with real people on real tasks. Rudin's point closes the loop: sometimes the best explanation is a model simple enough not to need one.</aside>
 </section>

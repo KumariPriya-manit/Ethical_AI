@@ -1,6 +1,6 @@
 # Responsible and Ethical Use of AI
 
-A 51-slide lecture deck by Kumari Priya. It opens with real cases where people trusted AI too much (a cloned voice at a bank, a wrong face match, a made-up court case, a deepfaked video call, a misread number plate) and a guessing game for the audience. It then works through one technical case study (GANs, KL and Jensen–Shannon divergence), covers failure cases with their papers (FGSM, PGD, physical attacks, broken defences, watermark removal, forged signatures, writer identification, movie-poster genres), turns to trust (human oversight, Grad-CAM, SHAP, t-SNE, LLM interpretability, and explainable models from IIT Patna papers on product reviews, diabetic retinopathy and industrial defect inspection), and ends with responsibility (LLM-as-judge, JEV, jailbreaking and shuffle-based jailbreaks).
+A 53-slide lecture deck by Kumari Priya (CVPR Lab, IIT Patna). It opens with real cases where people trusted AI too much (a cloned voice at a bank, a wrong face match, a made-up court case, a deepfaked video call, a misread number plate) and a guessing game for the audience. It then works through one technical case study (GANs, KL and Jensen–Shannon divergence), covers failure cases with their papers (FGSM, PGD, physical attacks, broken defences, watermark removal, forged signatures, writer identification, movie-poster genres), turns to trust (human oversight, Grad-CAM, SHAP, t-SNE, LLM interpretability, and explainable models from IIT Patna papers on product reviews, diabetic retinopathy and industrial defect inspection), then covers responsibility (LLM-as-judge, JEV, jailbreaking and shuffle-based jailbreaks), and closes with the key takeaways, the CVPR Lab team and its collaborators.
 
 ## Open the slides
 
@@ -42,7 +42,7 @@ The experiments use the scikit-learn 8×8 digits dataset (70/30 split, seed 0) a
 
 ## Before you present
 
-- Slide 51 is an empty placeholder; fill it in or delete it.
+- Slides 52 and 53 (team and collaborators) follow the lab's GenAI & Agentic AI deck; check names and affiliations before each talk.
 - Several slides quote news from 2024 to 2026. Check the dates and outcomes again closer to the talk.
 
 ## Main sources

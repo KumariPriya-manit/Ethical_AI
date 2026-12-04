@@ -1,6 +1,5 @@
 <section id="shap-math" style="justify-content:flex-start; gap:24px; background:#f6f3ec">
 <div class="head">
-<p class="eyebrow">SHAP · HOW IT WORKS</p>
 <h2 class="title" style="color:#121826;">SHAP splits a prediction among features the way game theory splits a payout</h2>
 </div>
 <div style="display:flex; flex-direction:row; gap:40px; align-items:flex-start;">
@@ -13,6 +12,6 @@
 <p style="margin:0; font-size:24px; line-height:1.4; color:#121826;">The only attribution with <b style="color:#C62828;">local accuracy</b>, symmetry, missingness and consistency.</p>
 </div>
 </div>
-<div class="foot"><p class="src" style="color:#121826;"><a href="https://doi.org/10.1515/9781400881970-018" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Shapley, 1953</a> · <a href="https://arxiv.org/abs/1705.07874" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Lundberg &amp; Lee, NeurIPS 2017</a> · MNIST figure: <a href="https://github.com/shap/shap" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">shap library</a></p><p class="pg" style="color:#121826;"></p></div>
+<div class="foot"><p class="src" style="color:#121826;"><a href="https://doi.org/10.1515/9781400881970-018" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Shapley, 1953</a> · <a href="https://arxiv.org/abs/1705.07874" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Lundberg &amp; Lee, NeurIPS 2017</a> · MNIST figure: <a href="https://github.com/shap/shap" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">shap library</a></p></div>
 <aside>Left: the formula worked out on a three-feature toy game. v(S) is the model's expected output when only the features in S are known; we add D to each coalition that lacks it, weight each change by the chance that exactly S comes before D in a random order, and get φ_D = −0.31. The values plus the base add up exactly to the output. Right: the same idea on real data. The shap library's MNIST example: for each digit, red pixels push the prediction towards a class and blue pixels push away. Lundberg and Lee proved Shapley values are the unique additive attribution with these four properties.</aside>
 </section>
