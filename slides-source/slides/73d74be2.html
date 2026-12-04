@@ -1,0 +1,27 @@
+<section id="73d74be2" style="justify-content:flex-start; gap:24px; background:#f6f3ec">
+<div class="head">
+<h2 class="title" style="color:#121826;">Stop unsafe images by <span style="color:#C62828;">moving unsafe prompts to a safe place</span> in the text encoder</h2>
+</div>
+<div style="display:flex; flex-direction:row; gap:24px; align-items:flex-start;">
+<div class="anim" style="--i:1; display:flex; flex-direction:column; gap:6px;">
+<p style="margin:0; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:18px; font-weight:600; letter-spacing:1.5px; color:#C62828;">THE IDEA · PAPER FIG. 1(b)</p>
+<img src="/_blob/1fc28fb5298169e3c9c1e57141ab59ee" alt="Paper Figure 1(b), with the unsafe output image replaced by a grey blocked box. Top: an unsafe or adversarial prompt goes through the normal text encoder, its embedding lands in the unsafe region and the U-Net generates NSFW content. Bottom: with the DES text encoder, unsafe embeddings are moved out of the unsafe region into the safe embedding space, and the U-Net generates a benign image of a clothed person." style="width:600px; height:330px; border-radius:12px; border:2px solid #D6D2C8; background:#FFFFFF;">
+</div>
+<div style="margin-top:26px;"><img class="anim" src="/_blob/f00300243a96935fa0bbc0ee6f4fcf81" data-video="/_blob/d663a5d3b1275b65f7d748fa0da09b76" alt="Animated bar chart from Table 2: attack success rate of adversarial prompts. Stable Diffusion v1.5: no defence 78.04%, AdvUnlearn, the best earlier method, 1.44%, DES 0.52%. FLUX.1: no defence 56.38%, EraseAnything 43.23%, DES 8.86%." style="--i:2; width:940px; height:331px;"></div>
+</div>
+<div style="display:flex; flex-direction:row; gap:24px; align-items:flex-start;">
+<div class="anim" style="--i:3; display:flex; flex-direction:column; gap:6px;">
+<p style="margin:0; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:18px; font-weight:600; letter-spacing:1.5px; color:#C62828;">PROOF IN THE EMBEDDINGS · PAPER FIG. 6</p>
+<img src="/_blob/292e13c1ddbdb7b6daa7d7267d2d8194" alt="Paper Figure 6. Left: cosine similarity of adversarial prompts with the nudity vector moves from positive (about 0.1 to 0.4) before DES to negative (about −0.7 to −0.4) after DES. Right: t-SNE map where safe prompts keep their positions while MMA adversarial prompts move from a separate red cluster into a yellow cluster inside the safe region." style="width:960px; height:205px; border-radius:12px; border:2px solid #D6D2C8; background:#FFFFFF;">
+</div>
+<div class="anim" style="--i:4; width:640px; background:#FFFFFF; border:2px solid #D6D2C8; border-left:6px solid #C62828; border-radius:14px; padding:12px 18px; display:flex; flex-direction:column; gap:6px; box-sizing:border-box;">
+<p style="margin:0; font-size:21px; line-height:1.3; color:#121826;"><b style="color:#C62828;">Push</b> unsafe prompts onto a safe target</p>
+<p style="margin:0; font-size:21px; line-height:1.3; color:#121826;"><b style="color:#C62828;">Keep</b> safe prompts where they were</p>
+<p style="margin:0; font-size:21px; line-height:1.3; color:#121826;"><b style="color:#C62828;">Erase</b> the meaning of the word “nudity”</p>
+<p style="margin:0; font-size:19px; line-height:1.3; color:#6E7480;">90 s to train, no extra cost per image. Works on text attacks only.</p>
+</div>
+</div>
+<div class="foot"><p class="src" style="color:#121826;">Ahn &amp; Jung, “Mitigating Sexual Content Generation via Embedding Distortion in Text-conditioned Diffusion Models”, NeurIPS 2025 · Figs. 1, 6 and Table 2 · unsafe output in Fig. 1 blocked by us</p><p class="pg" style="color:#121826;"></p></div>
+<img src="/_blob/26a515f1c255e5abf2dcec72294452f9" alt="image.png" id="bcf428cd" style="position:absolute; top:calc(50% - 61.44px); left:128px; width:604.67px; height:333.5px; transform:translateY(-50%)">
+<aside>After the GAN and diffusion slides, a defence. Text-to-image models such as Stable Diffusion and FLUX.1 can be pushed into making sexual images, and simple word filters are easy to bypass with adversarial prompts such as SneakyPrompt, MMA-Diffusion, Ring-A-Bell and P4D. DES, from Kyungpook National University (NeurIPS 2025), changes only the text encoder. It learns three things. First, every unsafe prompt's embedding is pushed onto a target in the safe region, chosen as the safe prompt least similar to it with the 'nudity' direction subtracted. Second, safe prompts must keep the same embedding as before, so ordinary pictures are not harmed. Third, the embedding of the word 'nudity' is pulled onto the empty prompt, so attackers cannot extract and reuse it. Figure 6 shows it works on attacks it never saw: adversarial prompts were positively correlated with 'nudity' before and negatively after, and in the t-SNE map they move into the safe cluster while safe prompts stay put. Against adversarial prompts on Stable Diffusion v1.5 the success rate falls from 78.04% to 0.52% (AdvUnlearn, the best earlier method, 1.44%), and on FLUX.1 from 56.38% to 8.86% (EraseAnything 43.23%). Image quality stays close to the original (FID 15.44 against 16.57). Training takes about 90 seconds and adds no time per image. Limits the authors state: it only defends text-based attacks, image inputs need other defences, and closed-source models cannot use the trained encoder directly; it also slightly lowers prompt alignment for innocent prompts near the concept, such as 'a shirtless man making lunch'. We replaced the unsafe example image in Figure 1 with a grey box.</aside>
+</section>

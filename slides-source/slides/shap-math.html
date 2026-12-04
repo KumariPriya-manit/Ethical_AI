@@ -1,19 +1,18 @@
-<section id="shap-math">
+<section id="shap-math" style="justify-content:flex-start; gap:24px; background:#f6f3ec">
 <div class="head">
 <p class="eyebrow">SHAP · HOW IT WORKS</p>
-<h2 class="title">SHAP splits a prediction among features the way game theory splits a payout</h2>
+<h2 class="title" style="color:#121826;">SHAP splits a prediction among features the way game theory splits a payout</h2>
 </div>
-<div class="anim" style="--i:1; background:#EDE8DD; border-left:6px solid #F2895A; border-radius:16px; padding:16px 28px; display:flex; flex-direction:row; justify-content:center;"><img src="/_blob/e534125e36e07c9acba7ce92e9c3a444" alt="φ_i = Σ over S ⊆ F∖{i} of |S|! (|F| − |S| − 1)! / |F|! · [ v(S ∪ {i}) − v(S) ]; f(x) = φ_0 + Σ_i φ_i, with φ_0 = E[f(X)]" style="width:738px; height:185px;"></div>
-<div class="row" style="gap:40px;">
-<div class="col">
-<p class="label">THE GAME</p>
-<p class="small">Players are features. A coalition S is the set of features we reveal; v(S) is the model’s expected output when only x_S is known. φᵢ is feature i’s average marginal contribution over every order in which features could join.</p>
+<div style="display:flex; flex-direction:row; gap:40px; align-items:flex-start;">
+<img class="anim" src="/_blob/4e229b08628fa743c3b714043b0b9e14" data-video="/_blob/bd3cc913ebdbc555c8861f396e296bb1" alt="Animated toy game with three features: income I, debt-to-income D and history H. The four edges that add D are weighted one third, one sixth, one sixth, one third, giving phi D = minus 0.31, and the parts add up: 0.47 + 0.10 − 0.31 − 0.08 = 0.18." style="--i:1; width:1060px; height:600px;">
+<div class="anim" style="--i:2; width:564px; display:flex; flex-direction:column; gap:16px;">
+<div style="background:#EDE8DD; border-left:6px solid #C62828; border-radius:16px; padding:14px 18px; display:flex; justify-content:center;"><img src="/_blob/e534125e36e07c9acba7ce92e9c3a444" alt="φ_i = Σ over S ⊆ F∖{i} of |S|! (|F| − |S| − 1)! / |F|! · [ v(S ∪ {i}) − v(S) ]; f(x) = φ_0 + Σ_i φ_i" style="width:520px; height:130px;"></div>
+<p style="margin:0; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:22px; font-weight:600; letter-spacing:2px; color:#C62828;">REAL RESULT · MNIST</p>
+<img src="/_blob/8e60fa9fe40a0e8da59940a8091b99f0" alt="Real SHAP result from the shap library on MNIST digits 2, 1, 0 and 4: for each of the ten classes, red pixels push the prediction towards that class and blue pixels against; the true class column is mostly red on the strokes." style="width:564px; height:202px; border-radius:12px;">
+<p style="margin:0; font-size:20px; line-height:1.3; color:#6E7480;">Each digit vs the 10 classes: <b style='color:#C62828;'>red pixels</b> push towards the class, blue against.</p>
+<p style="margin:0; font-size:24px; line-height:1.4; color:#121826;">The only attribution with <b style="color:#C62828;">local accuracy</b>, symmetry, missingness and consistency.</p>
 </div>
-<div class="col">
-<p class="label">WHY THIS FORMULA</p>
-<p class="small">It is the only attribution with local accuracy (the φ’s sum to f(x) − φ₀), symmetry, missingness and consistency. Exact cost grows as 2^|F|: KernelSHAP samples coalitions; TreeSHAP is exact in polynomial time for tree ensembles.</p>
 </div>
-</div>
-<div class="foot"><p class="src">Shapley, 1953; Lundberg &amp; Lee, NeurIPS 2017; Lundberg et al., Nature Machine Intelligence, 2020 (TreeSHAP)</p><p class="pg"></p></div>
-<aside>The weight in the sum is the probability that, in a random ordering of all features, exactly the features in S arrive before feature i. Lundberg and Lee showed LIME, DeepLIFT and several other methods are special cases of additive feature attribution, and that Shapley values are the unique solution satisfying the listed properties.</aside>
+<div class="foot"><p class="src" style="color:#121826;"><a href="https://doi.org/10.1515/9781400881970-018" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Shapley, 1953</a> · <a href="https://arxiv.org/abs/1705.07874" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Lundberg &amp; Lee, NeurIPS 2017</a> · MNIST figure: <a href="https://github.com/shap/shap" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">shap library</a></p><p class="pg" style="color:#121826;"></p></div>
+<aside>Left: the formula worked out on a three-feature toy game. v(S) is the model's expected output when only the features in S are known; we add D to each coalition that lacks it, weight each change by the chance that exactly S comes before D in a random order, and get φ_D = −0.31. The values plus the base add up exactly to the output. Right: the same idea on real data. The shap library's MNIST example: for each digit, red pixels push the prediction towards a class and blue pixels push away. Lundberg and Lee proved Shapley values are the unique additive attribution with these four properties.</aside>
 </section>

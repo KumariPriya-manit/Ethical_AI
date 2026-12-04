@@ -1,29 +1,9 @@
-<section id="xai-taxonomy">
+<section id="xai-taxonomy" style="justify-content:flex-start; gap:24px; background:#f6f3ec">
 <div class="head">
-<p class="eyebrow">XAI → EXPLAINABILITY</p>
-<h2 class="title">An explanation answers one of three questions</h2>
+<p class="eyebrow">XAI → A MAP OF METHODS · REAL RESULTS FROM EACH PAPER</p>
+<h2 class="title" style="color:#121826;">Four ways to explain, <span style="color:#C62828;">each shown on real data</span></h2>
 </div>
-<div class="cards3">
-<div class="card edge-b anim" style="--i:1;">
-<p class="tagb">WHERE DID IT LOOK?</p>
-<p class="ct">Saliency and Grad-CAM</p>
-<p class="cx">Local, per image. Needs the model’s gradients.</p>
-</div>
-<div class="card edge-b anim" style="--i:2;">
-<p class="tagb">WHICH INPUTS MATTERED?</p>
-<p class="ct">SHAP and LIME</p>
-<p class="cx">Local, per decision, and averaged for a global view. Works on any model.</p>
-</div>
-<div class="card edge-b anim" style="--i:3;">
-<p class="tagb">WHAT DID IT LEARN?</p>
-<p class="ct">t-SNE, probes, sparse features</p>
-<p class="cx">Global. Looks at the representation itself, including inside LLMs.</p>
-</div>
-</div>
-<div class="card edge-o anim" style="--i:4; padding:30px 36px;">
-<p class="tag">A CAUTION FROM CYNTHIA RUDIN</p>
-<p class="cx">Post-hoc explanations of a black box can be wrong about it. For high-stakes decisions, prefer a model that is interpretable by design (sparse rules, scoring systems, GAMs) when it is accurate enough.</p>
-</div>
-<div class="foot"><p class="src">Ribeiro, Singh &amp; Guestrin, KDD 2016 (LIME); Rudin, Nature Machine Intelligence, 2019</p><p class="pg"></p></div>
-<aside>Use this slide as a map for the next eight. Each method is introduced with its mathematics and then a computed example or a known pitfall. Rudin’s paper is titled “Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead”; it is a useful counterweight for students who assume every model needs a post-hoc explainer.</aside>
+<img class="anim" src="/_blob/28f3ad4313a86ecc673ae21bd4cc9f02" alt="Four real result figures. Post-hoc, where did it look: AttnLRP (ICML 2024) on a real Gemma-3 answer about Everest, red marks the words the model used for the answer 8,320 and 8. Which inputs mattered: SHAP (NeurIPS 2017) on real ImageNet photos of a dowitcher and a meerkat, red pixels push towards the class. What did it learn: t-SNE (JMLR 2008) map of real MNIST digits from the author. By design: Label-free CBM (ICLR 2023), input to named concepts to output, and a real woodpecker decision written as a sum of concepts such as a red head +1.69." style="--i:1; width:1664px; height:634px;">
+<div class="foot"><p class="src" style="color:#121826;"><a href="https://arxiv.org/abs/2402.05602" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Achtibat et al., AttnLRP, ICML 2024</a> · <a href="https://arxiv.org/abs/1705.07874" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Lundberg &amp; Lee, SHAP, NeurIPS 2017</a> (<a href="https://arxiv.org/abs/2107.07436" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">FastSHAP, ICLR 2022</a>) · <a href="https://lvdmaaten.github.io/tsne/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">van der Maaten &amp; Hinton, t-SNE, JMLR 2008</a> · <a href="https://arxiv.org/abs/2304.06129" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Oikarinen et al., Label-free CBM, ICLR 2023</a></p><p class="pg" style="color:#121826;"></p></div>
+<aside>A map for the next slides, and every picture is a real output from the paper's own code. Where did it look: AttnLRP (ICML 2024) extends relevance propagation through attention; here a real Gemma-3 model reads an Everest passage and answers 8,320 m, and the red marks show which words that answer came from. Which inputs mattered: SHAP on real ImageNet photos; red pixels push the prediction towards dowitcher or meerkat. FastSHAP (ICLR 2022) produces the same kind of values in one forward pass. What did it learn: van der Maaten's own t-SNE map of MNIST digits, where classes form separate islands without labels. By design: Label-free CBM (ICLR 2023) forces the network through named concepts, so the woodpecker decision is literally a sum of concepts such as “a red head” (+1.69). Sparse autoencoders (Gao et al., ICLR 2025) are on the LLM slide.</aside>
 </section>

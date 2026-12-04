@@ -1,0 +1,33 @@
+<section id="dc3a235d" style="justify-content:flex-start; gap:24px; background:#f6f3ec">
+<div class="head">
+<h2 class="title" style="color:#121826;">AI model: <span style="color:#C62828;">where it failed</span></h2>
+</div>
+<div style="display:flex; flex-direction:row; gap:20px;">
+<div class="anim" style="--i:1; width:822px; height:290px; background:#FFFFFF; border:2px solid #D6D2C8; border-radius:18px; padding:14px 16px; box-sizing:border-box; display:flex; flex-direction:column; gap:8px;">
+<p style="margin:0; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:19px; font-weight:600; letter-spacing:1.5px; color:#2559B8;">THE DATA · SAME WRITER, SAME WORD, NEW LOOK</p>
+<img src="/_blob/85c4944cead99f0c48711127e4ad8a04" alt="Figure 1 of the paper: three writers, A, B and C, each writing or, the, first and little twice. The two copies by the same writer often look quite different, showing high intra-writer variability." style="width:790px; height:215px;">
+</div>
+<img class="anim" src="/_blob/2eb104886526b7a81ed2a60947124229" data-video="/_blob/131ebd9303b9a626d543ad20efb0795b" alt="Animated bar chart of top-1 accuracy from Tables 1 and 2 of the paper. Same words (V1-TD): ours 90.77 versus the best other method 88.82, ranked 1st of 7. New words: CERUG-EN ours 71.58 versus 86.8, ranked 9th of 9; IAM ours 81.91 versus 87.24, 8th of 9; CVL ours 80.82 versus 92.6, 9th of 9." style="--i:2; width:822px; height:290px;">
+</div>
+<div style="display:flex; flex-direction:row; gap:20px;">
+<div class="anim" style="--i:3; width:822px; height:290px; background:#FFFFFF; border:2px solid #D6D2C8; border-radius:18px; padding:14px 16px; box-sizing:border-box; display:flex; flex-direction:row; gap:18px; align-items:flex-start;">
+<img src="/_blob/2121ec619684ef24e92b51389cbe837f" alt="Two t-SNE maps of style embeddings from the supplementary file. Left, writers 0 to 9: the clusters of writers 3 and 4 are merged into one blob, circled in red. Right, writers 80 to 89: writers 81 and 89 are merged, circled." style="width:467px; height:219px; margin-top:44px;">
+<div style="display:flex; flex-direction:column; gap:10px;">
+<p style="margin:0; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:19px; font-weight:600; letter-spacing:1.5px; color:#C62828;">2 · TWO WRITERS, ONE BLOB</p>
+<p style="margin:0; font-size:24px; line-height:1.3; color:#121826;">Writers <b style="color:#C62828;">3 &amp; 4</b> and <b style="color:#C62828;">81 &amp; 89</b> share one cluster: no boundary between them.</p>
+<p style="margin:0; font-size:22px; line-height:1.3; color:#121826;">Content and style stay <b>entangled</b>.</p>
+</div>
+</div>
+<div class="anim" style="--i:4; width:822px; height:290px; background:#FFFFFF; border:2px solid #D6D2C8; border-radius:18px; padding:14px 16px; box-sizing:border-box; display:flex; flex-direction:row; gap:18px; align-items:flex-start;">
+<img src="/_blob/253d68efc4858964e88ad0fb3c5fe54b" alt="Supplementary Figure 5: accuracy versus word length. Top-1 accuracy is 79.65% for one-letter words, circled in red, then 88.60, 91.34, 91.98, 92.04 and 92.46% for six-letter words. Top-5 stays above 98%." style="width:384px; height:254px;">
+<div style="display:flex; flex-direction:column; gap:10px;">
+<p style="margin:0; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:19px; font-weight:600; letter-spacing:1.5px; color:#C62828;">3 · SHORT WORDS FAIL</p>
+<p style="margin:0; font-size:24px; line-height:1.3; color:#121826;">One letter (“a”, “I”): <b style="color:#C62828;">79.65%</b><br>Six letters: <b>92.46%</b></p>
+<p style="margin:0; font-size:22px; line-height:1.3; color:#121826;">Fewer loops and strokes, <b>less style</b> to read.</p>
+</div>
+</div>
+</div>
+<div class="anim" style="--i:5; background:#FFF5F5; border:3px solid #C62828; border-radius:18px; padding:12px 24px;"><p style="margin:0; font-size:26px; line-height:1.3; color:#121826;"><b style="color:#C62828;">Honest result:</b> the paper concludes diffusion models are <span style="color:#C62828; font-weight:700;">not yet ready for forensic writer ID</span> when the text changes.</p></div>
+<div class="foot"><p class="pg" style="color:#121826;"></p></div>
+<aside>A case study from our own group, to show that reporting failure is part of responsible AI. The task: identify who wrote a single handwritten word, with only a few samples per writer and a lot of variation within each writer (top left: the same person writes the same word differently). Our model joins a MobileNetV2 style encoder with a diffusion model that generates contour-hinge texture features. Where it works: when training and test use the same words (V1-TD), it is the best of seven methods at 90.77% top-1, and still the best on the mixed V2-TDI split at 87.47%. Where it fails, failure 1: on the text-independent benchmarks, where the test words are new, it falls to 71.58% on CERUG-EN, 81.91% on IAM and 80.82% on CVL, last or second to last of nine methods; Okawa, Kumar et al. and the GR-RNN models do better. Failure 2: the t-SNE maps of style embeddings in the supplementary file show that writers 3 and 4, and writers 81 and 89, collapse into one cluster, so the model cannot tell them apart. Failure 3: accuracy depends on how much ink there is; one-letter words like 'a' and 'I' reach only 79.65% top-1, against about 92% for words of four or more letters. The paper's own conclusion is that style and content stay entangled, so the method is not yet suitable for forensic document analysis or historical attribution, where the text is rarely the same. The fixes it proposes are content–style disentanglement, hybrid generative–discriminative models and domain adaptation; fine-tuning from V1-TD already lifts IAM to 84.55% and CERUG-EN to 75.64%.</aside>
+</section>

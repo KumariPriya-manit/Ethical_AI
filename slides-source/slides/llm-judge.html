@@ -1,30 +1,15 @@
-<section id="llm-judge">
+<section id="llm-judge" style="justify-content:flex-start; gap:24px; background:#f6f3ec">
 <div class="head">
 <p class="eyebrow">① LLM AS JUDGE</p>
-<h2 class="title">LLM judges agree with people about as often as people agree with each other</h2>
+<h2 class="title" style="color:#121826;">LLM as judge: <span style="color:#C62828;">one AI grades another AI’s answers</span></h2>
 </div>
-<div class="row" style="gap:32px;">
-<div class="card edge-b anim" style="--i:1; flex:0 0 440px;">
-<p class="tagb">MT-BENCH AND CHATBOT ARENA</p>
-<p class="big" style="color:#2559B8;">80%+</p>
-<p class="cx">GPT-4’s agreement with human preferences, matching the agreement between human experts</p>
-<p class="tagb">Zheng et al., NeurIPS 2023</p>
+<img class="anim" src="/_blob/82e8c6d53a19b1df9192a1669b8ccf05" data-video="/_blob/97a56d38272dcb9bfce3f580d9a4383d" alt="Animated four-step diagram with a signature-verification example. Step 1, two verifier answers: a photo of Akash Das with his reference signature and a query signature, same writer? Verifier A says forged, strokes look different; verifier B says genuine, same slant, loops and spacing. Step 2, the judge prompt: you are a fair judge, which verifier is right, judged on correct verdict, cites visible evidence, allows natural variation; explain first, then say A, B or tie. Step 3, the judge LLM reasons that A gives no evidence and small shifts are normal, while B matches slant, loops and spacing: verdict B. Step 4, swap A and B and ask again; it still picks genuine, same verdict, keep it. Bottom: repeat for thousands of verifications for a cheap, fast way to grade AI verifiers; GPT-4 agrees with humans over 80% of the time on MT-Bench (Zheng et al., NeurIPS 2023)."" style="--i:1; width:1664px; height:470px;">
+<div style="display:flex; flex-direction:row; gap:16px; align-items:stretch;">
+<p class="anim" style="--i:2; margin:0; align-self:center; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:20px; font-weight:600; letter-spacing:2px; color:#C62828;">WATCH OUT</p>
+<div class="anim" style="--i:3; flex:1; background:#FFFFFF; border:2px solid #D6D2C8; border-left:6px solid #C62828; border-radius:14px; padding:10px 18px;"><p style="margin:0; font-size:23px; line-height:1.3; color:#121826;"><b>Position bias</b> · likes the first answer (step 4 fixes it)</p></div>
+<div class="anim" style="--i:4; flex:1; background:#FFFFFF; border:2px solid #D6D2C8; border-left:6px solid #C62828; border-radius:14px; padding:10px 18px;"><p style="margin:0; font-size:23px; line-height:1.3; color:#121826;"><b>Length bias</b> · likes longer answers</p></div>
+<div class="anim" style="--i:5; flex:1; background:#FFFFFF; border:2px solid #D6D2C8; border-left:6px solid #C62828; border-radius:14px; padding:10px 18px;"><p style="margin:0; font-size:23px; line-height:1.3; color:#121826;"><b>Self-preference</b> · likes its own family</p></div>
 </div>
-<div class="col" style="gap:20px;">
-<div class="cards3" style="gap:20px;">
-<div class="card edge-o anim" style="--i:2; padding:26px;"><p class="tag">POSITION BIAS</p><p class="cx">Prefers whichever answer is shown first</p></div>
-<div class="card edge-o anim" style="--i:3; padding:26px;"><p class="tag">VERBOSITY BIAS</p><p class="cx">Prefers longer answers, even when padded</p></div>
-<div class="card edge-o anim" style="--i:4; padding:26px;"><p class="tag">SELF-PREFERENCE</p><p class="cx">Rates its own model family’s answers higher</p></div>
-</div>
-<p class="label">USING IT RESPONSIBLY</p>
-<ul class="bul-s">
-<li>Swap answer order and keep only verdicts that agree</li>
-<li>Give a rubric or a reference answer; ask for a reason before the score</li>
-<li>Report agreement (e.g. Cohen’s κ) against a human-labelled sample</li>
-<li>Never let a model judge its own family; a panel of judges helps</li>
-</ul>
-</div>
-</div>
-<div class="foot"><p class="src">Zheng et al., “Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena”, NeurIPS 2023; Verga et al., arXiv 2404.18796, 2024</p><p class="pg"></p></div>
-<aside>LLM-as-judge is now a standard “AI metric” for open-ended outputs where there is no single right answer. It is cheap and scalable, which is exactly why its biases matter: a biased judge silently shapes which model gets shipped. Verga et al. (“Replacing Judges with Juries”) found a panel of smaller models from different families can beat a single large judge.</aside>
+<div class="foot"><p class="src" style="color:#121826;"><a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Zheng et al., “Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena”, NeurIPS 2023</a> · <a href="https://arxiv.org/abs/2404.18796" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Verga et al., “Replacing Judges with Juries”, 2024</a></p><p class="pg" style="color:#121826;"></p></div>
+<aside>How LLM-as-judge works, step by step. One: collect a question and two answers. Here the question is a signature check from our own sample: is the query signature by the same writer as the reference? Two AI verifiers disagree. The query is the reference with a small elastic warp, so the correct answer is genuine. Two: write a judge prompt that tells a strong model what good looks like, a short rubric, and ask it to explain before it decides; asking for the reason first makes the verdict more stable. Three: the judge model reads both answers and returns its reasoning and a verdict, A, B or tie (or a score out of 10 in single-answer grading). Four: swap the order and ask again, and keep the verdict only if it agrees both times; this cancels position bias, the habit of preferring whichever answer comes first. Repeat this for thousands of answers and you get a cheap, fast evaluation of a chatbot. Zheng et al. (NeurIPS 2023) showed GPT-4 as judge agrees with human preferences over 80% of the time on MT-Bench, about as often as two human experts agree with each other. Watch out for three known biases: position bias, length bias (padding an answer can win), and self-preference (a judge rates answers from its own model family higher). Good practice: use a rubric or reference answer, swap the order, report agreement with a small human-labelled sample (for example Cohen's kappa), and never let a model judge its own family; a panel of smaller judges from different families can beat one large judge (Verga et al., 2024). The next slide shows JEV, a judge that also reports how sure it is.</aside>
 </section>

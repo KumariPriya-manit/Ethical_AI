@@ -1,0 +1,43 @@
+<section id="7de992ee" style="justify-content:flex-start; gap:24px; background:#f6f3ec">
+<div class="head">
+<h2 class="title" style="color:#121826;">Watermarks fail: <span style="color:#C62828;">a second watermark erases the first</span></h2>
+</div>
+<div style="display:flex; flex-direction:row; gap:28px; align-items:flex-start;">
+<div style="width:1030px; display:flex; flex-direction:column; gap:14px;">
+<div style="display:flex; flex-direction:row; gap:20px;">
+<div class="anim" style="--i:1; width:330px; display:flex; flex-direction:column; gap:8px;">
+<p style="margin:0; font-size:22px; font-weight:700; color:#121826;">Original</p>
+<img src="/_blob/f0cca5029474881718e2b9fe45dfb486" alt="Sample portrait photo, no watermark." style="width:330px; height:330px; border-radius:12px;">
+<div style="background:#EDE8DD; border-radius:12px; padding:8px 12px; min-height:58px; box-sizing:border-box;"><p style="margin:0; font-size:20px; line-height:1.3; color:#6E7480;">No watermark</p></div>
+</div>
+<div class="anim" style="--i:2; width:330px; display:flex; flex-direction:column; gap:8px;">
+<p style="margin:0; font-size:22px; font-weight:700; color:#121826;">+ our watermark “IITP26”</p>
+<img src="/_blob/04b073418622ebdc222816b77338657e" alt="The same photo with an invisible watermark carrying the message IITP26; it looks identical (PSNR 40 dB)." style="width:330px; height:330px; border-radius:12px;">
+<div style="background:#2E7D32; border-radius:12px; padding:8px 12px; min-height:58px; box-sizing:border-box;"><p style="margin:0; font-size:20px; line-height:1.3; color:#FFFFFF;"><b>Decoder reads “IITP26”.</b> 48 of 48 bits correct</p></div>
+</div>
+<div class="anim" style="--i:3; width:330px; display:flex; flex-direction:column; gap:8px;">
+<p style="margin:0; font-size:22px; font-weight:700; color:#121826;">+ attacker’s watermark <span style="color:#C62828;">“FAKE!!”</span></p>
+<img src="/_blob/e5054f7d48bd86e1653251a3e936bad6" alt="The same photo after the attacker adds a second watermark with the message FAKE!!; it still looks identical, but the decoder now reads FAKE!! and IITP26 is gone." style="width:330px; height:330px; border-radius:12px;">
+<div style="background:#C62828; border-radius:12px; padding:8px 12px; min-height:58px; box-sizing:border-box;"><p style="margin:0; font-size:20px; line-height:1.3; color:#FFFFFF;"><b>Decoder reads “FAKE!!”.</b> Our mark is gone</p></div>
+</div>
+</div>
+<div class="anim" style="--i:4; display:flex; flex-direction:row; gap:16px; align-items:center; background:#FFFFFF; border:2px solid #D6D2C8; border-radius:16px; padding:10px 14px;">
+<img src="/_blob/7d3506267a5d2d855c5c194d9fd7d4bc" alt="Difference between the last two photos, multiplied by 25 so it can be seen: faint block patterns, an average change of 0.8 out of 255 per pixel." style="width:130px; height:130px; border-radius:8px;">
+<div style="display:flex; flex-direction:column; gap:6px;"><p style="margin:0; font-size:22px; line-height:1.35; color:#121826;">Left: everything the attacker changed, <b>×25</b> to make it visible (avg 0.8/255 per pixel). No key, no skill: one call to a free library, and the attacker can now <b style="color:#C62828;">claim the photo</b>.</p>
+<p style="margin:0; font-size:18px; line-height:1.3; color:#6E7480;">Our run: <i>invisible-watermark</i> (DWT-DCT-SVD), the library Stable Diffusion shipped. The paper finds the same for Pixel Seal: 99.9% → 50.3% of bits.</p></div>
+</div>
+</div>
+<div style="width:606px; display:flex; flex-direction:column; gap:12px;">
+<div class="anim" style="--i:5; display:flex; flex-direction:column; gap:8px;">
+<p style="margin:0; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:19px; font-weight:600; letter-spacing:1.5px; color:#C62828;">ALL 8 SCHEMES · PAPER FIG. 2</p>
+<img src="/_blob/476a4060b025c3c10444bf9ff1c7d361" alt="Paper Figure 2: detection signal before (grey) and after (blue) the blind re-watermarking attack for Pixel Seal, RoSteALS, Stable Signature, StegaStamp, Video Seal, WAM, Tree-Ring and ZoDiac. Red arrows push every scheme down towards the unwatermarked level." style="width:606px; height:363px; border-radius:12px; border:2px solid #D6D2C8; background:#FFFFFF;">
+</div>
+<div class="anim" style="--i:6; background:#FFF5F5; border:3px solid #C62828; border-radius:16px; padding:12px 18px; display:flex; flex-direction:column; gap:6px;">
+<p style="margin:0; font-size:22px; line-height:1.35; color:#121826;">A simple classifier names <b>which</b> watermark is present from pixels alone: <b style="color:#C62828;">95.3%</b>. No key, no gradients.</p>
+<p style="margin:0; font-size:22px; line-height:1.35; color:#121826;">Bit accuracy falls <b style="color:#C62828;">25–48%</b>, yet the <b>EU AI Act</b> relies on such marks.</p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="src" style="color:#121826;"><a href="https://arxiv.org/abs/2605.16796" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Bulychev, Marchant &amp; Rubinstein, “Watermarks Attack Watermarks: Re-Watermarking as a Generic Removal Strategy”, arXiv:2605.16796, 2026</a> · Fig. 2 and Table 7 · photo demo: our run of <a href="https://github.com/ShieldMnt/invisible-watermark" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">invisible-watermark</a> · <a href="https://github.com/MariaBulychev/Watermarks-Attack-Watermarks" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">code</a></p><p class="pg" style="color:#121826;"></p></div>
+<aside>Invisible watermarks are the main tool for labelling AI-generated images and protecting people's work, and the EU AI Act (Article 50(2)) asks providers to mark synthetic content this way. Bulychev, Marchant and Rubinstein (2026) show how fragile they are: adding a watermark and removing one solve the same problem, a tiny invisible change that flips a detector, so the attacker just runs a free watermarking tool on top of the protected image. Left: we reproduced the idea on a sample photo with the open-source invisible-watermark library that Stable Diffusion shipped (DWT-DCT-SVD method, 48-bit message). Our watermark 'IITP26' is invisible (PSNR 40 dB) and decodes perfectly. Running the same tool again with the message 'FAKE!!' changes each pixel by 0.8 out of 255 on average, the photo still looks the same, and the decoder now returns 'FAKE!!'; the original message is gone. In tests with 30 random attacker messages the original bits fell to 48% correct on average, which is chance. The small square shows the difference between the last two images, amplified 25 times. Right: the paper's own result for eight state-of-the-art schemes, including Pixel Seal, Stable Signature and Tree-Ring. A blind pipeline first uses a ConvNeXt classifier to guess which watermark is present (95.3% on held-out images, 87.8% on new MS-COCO images) and then applies the matching overwrite. Bit accuracy drops by 25 to 48%; for Pixel Seal it falls from 99.9% to 50.3% with detection in under 1% of images, and the attacker's own mark reads back at 99%, so they can claim ownership. Re-watermarking also does more than two times less visible damage than older diffusion-based removal attacks. The lesson: a protection that a free tool can undo cannot carry legal weight by itself; provenance needs layered defences such as signed metadata (C2PA), detection and human review.</aside>
+</section>

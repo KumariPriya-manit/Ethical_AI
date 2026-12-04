@@ -1,10 +1,10 @@
 # Responsible and Ethical Use of AI
 
-A 51-slide lecture deck by Kumari Priya. It starts with real AI failures and a guessing game for the audience, works through one technical case study (GANs and KL divergence), covers failure cases with their papers (FGSM, PGD, detector evasion, copyright, data protection, bias), then turns to trust (human oversight, Grad-CAM, SHAP, t-SNE, LLM interpretability) and to responsibility (fairness metrics, LLM-as-judge, detectors, jailbreaks, Turnitin, harmful-LLM papers, regulation in India and the EU).
+A 51-slide lecture deck by Kumari Priya. It opens with real cases where people trusted AI too much (a cloned voice at a bank, a wrong face match, a made-up court case, a deepfaked video call, a misread number plate) and a guessing game for the audience. It then works through one technical case study (GANs, KL and Jensen–Shannon divergence), covers failure cases with their papers (FGSM, PGD, physical attacks, broken defences, watermark removal, forged signatures, writer identification, movie-poster genres), turns to trust (human oversight, Grad-CAM, SHAP, t-SNE, LLM interpretability, and explainable models from IIT Patna papers on product reviews, diabetic retinopathy and industrial defect inspection), and ends with responsibility (LLM-as-judge, JEV, jailbreaking and shuffle-based jailbreaks).
 
 ## Open the slides
 
-Open `index.html` in any browser. It loads its pictures and videos from the `media/` folder, so keep the two together. Videos that play by themselves are muted; the news clip on slide 6 plays on click with sound. Click-to-reveal steps (for example the stamps on slides 7 and 8) appear one at a time with → or Space.
+Open `index.html` in any browser. It loads its pictures and videos from the `media/` folder, so keep the two together. Videos that play by themselves are muted; the Singapore Police clip on slide 8 plays on click with sound.
 
 | Key | Action |
 | --- | --- |
@@ -27,6 +27,7 @@ To publish it with GitHub Pages: Settings → Pages → deploy from the `main` b
 - `code/gan_olivetti_train.py`: trains the small GAN on the Olivetti faces whose samples and training run appear on the GAN slides (needs `jax`, `optax` and a clone of `lloydmeta/olivetti-png`)
 - `code/gan_training_video.py`, `code/kl_animation.py`, `code/jsd_anim_*.py`: render the GAN-training, KL and Jensen–Shannon animations
 - `code/animations/`: scripts for the newer animations and illustrations (data augmentation, the deepfake-detector and handwriting attacks, the FGSM explainer, the medical FGSM vs PGD charts, physical attacks and defences). `handwriting_attack/model.py` reproduces the 4 → 7 result (97.8% → 61.2% at ε = 0.16). The scripts read input files from the folders they were written in, so change the paths before running them.
+- `code/animations/xai_and_papers/`: scripts for the animations on the explainability and paper slides (human in the loop, XAI taxonomy, JEV, LLM-as-judge, jailbreak chat with the harmful text blacked out, DES bars, product-review attention, watermark overwrite, movie-poster failures, the Grad-CAM hot spots on the retina figure). `dr_gradcam_agreement.py` reproduces the map-agreement numbers on slide 43 from the published figure. They need `common.py` beside them and read inputs from the folders they were written in.
 - `slides-source/`: the slide HTML and shared CSS, one file per slide, if you want to edit a slide by hand
 
 ## Reproduce the figures
@@ -41,10 +42,9 @@ The experiments use the scikit-learn 8×8 digits dataset (70/30 split, seed 0) a
 
 ## Before you present
 
-- Fill in the placeholders on the cover and the last slide: `[Department, Institute]`, `[Date]`, `[email]`.
-- The copyright slide marks the NYT v. Microsoft & OpenAI case as `[check current status]`.
-- The regulation slide reflects the position in December 2026. Check the dates again closer to the talk.
+- Slide 51 is an empty placeholder; fill it in or delete it.
+- Several slides quote news from 2024 to 2026. Check the dates and outcomes again closer to the talk.
 
 ## Main sources
 
-Goodfellow et al., NeurIPS 2014 · Goodfellow, Shlens & Szegedy, ICLR 2015 · Madry et al., ICLR 2018 · Arjovsky, Chintala & Bottou, ICML 2017 · Selvaraju et al., ICCV 2017 · Lundberg & Lee, NeurIPS 2017 · van der Maaten & Hinton, JMLR 2008 · Adebayo et al., NeurIPS 2018 · Carlini et al., USENIX Security 2021 and 2023 · Buolamwini & Gebru, FAT* 2018 · Obermeyer et al., Science 2019 · Chouldechova, Big Data 2017 · Zheng et al., NeurIPS 2023 · Kirchenbauer et al., ICML 2023 · Wei et al., NeurIPS 2023 · Zou et al., 2023 · Liang et al., Patterns 2023 · Betley et al., Nature 2026 · Hubinger et al., 2024 · Frid-Adar et al., Neurocomputing 2018 · Ktena et al., Nature Medicine 2024 · Cohen, Luck & Honari, MICCAI 2018 · Shumailov et al., Nature 2024 · Hussain et al., WACV 2021 · Ma et al., Pattern Recognition 2021 · Finlayson et al., Science 2019 · Eykholt et al., CVPR 2018 · Sharif et al., CCS 2016 · Athalye et al., ICML 2018 · Carlini & Wagner, AISec 2017 · Cohen et al., ICML 2019. Each slide's footer lists the sources for that slide.
+Goodfellow et al., NeurIPS 2014 · Goodfellow, Shlens & Szegedy, ICLR 2015 · Madry et al., ICLR 2018 · Arjovsky, Chintala & Bottou, ICML 2017 · Selvaraju et al., ICCV 2017 · Lundberg & Lee, NeurIPS 2017 · van der Maaten & Hinton, JMLR 2008 · Adebayo et al., NeurIPS 2018 · Carlini et al., USENIX Security 2021 and 2023 · Buolamwini & Gebru, FAT* 2018 · Obermeyer et al., Science 2019 · Chouldechova, Big Data 2017 · Zheng et al., NeurIPS 2023 · Kirchenbauer et al., ICML 2023 · Wei et al., NeurIPS 2023 · Zou et al., 2023 · Liang et al., Patterns 2023 · Betley et al., Nature 2026 · Hubinger et al., 2024 · Frid-Adar et al., Neurocomputing 2018 · Ktena et al., Nature Medicine 2024 · Cohen, Luck & Honari, MICCAI 2018 · Shumailov et al., Nature 2024 · Hussain et al., WACV 2021 · Ma et al., Pattern Recognition 2021 · Finlayson et al., Science 2019 · Eykholt et al., CVPR 2018 · Sharif et al., CCS 2016 · Athalye et al., ICML 2018 · Carlini & Wagner, AISec 2017 · Cohen et al., ICML 2019 · Tao, Adak et al., IEEE TIM 2023 · Tao, Yan, Gong & Adak, IEEE TAI 2024 · Karkera, Adak et al., Neurocomputing 2024 · Nareti, Adak & Chattopadhyay, IEEE TCSS 2024 · Adak, Chattopadhyay & Saqib, IEEE TETCI 2025 · Ahn & Jung, NeurIPS 2025. Each slide's footer lists the sources for that slide.

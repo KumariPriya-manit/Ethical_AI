@@ -1,22 +1,17 @@
-<section id="tsne-demo">
+<section id="tsne-demo" style="justify-content:flex-start; gap:24px; background:#f6f3ec">
 <div class="head">
-<p class="eyebrow">t-SNE · COMPUTED FOR THIS LECTURE</p>
-<h2 class="title">t-SNE shows structure the labels never told it about</h2>
+<p class="eyebrow">t-SNE AUDIT · COMPUTED FOR THIS LECTURE + DOMINO, ICLR 2022</p>
+<h2 class="title" style="color:#121826;">Colour the map by the model's mistakes, and <span style="color:#C62828;">hidden failing groups appear</span></h2>
 </div>
-<div class="row" style="gap:48px; align-items:center;">
-<img class="fig anim" style="width:700px; height:540px;" src="/_blob/af146a63b28c80756512e428c6c90258" alt="t-SNE map of 1,797 handwritten digits in ten labelled clusters. Digit 1 in blue appears in three separate groups; digit 8 in orange sits in the centre next to 1, 3 and 5; other digits are grey.">
-<div class="col" style="gap:18px;">
-<p class="small">1,797 digits, 64 dimensions, perplexity 30, PCA initialisation. Labels were used only to colour the plot.</p>
-<ul class="bul-s">
-<li><span class="hlb">“1”</span> splits into three groups: different ways of writing a one</li>
-<li><span class="hl">“8”</span> sits in the middle, beside 1, 3 and 5, the classes it is most often confused with</li>
-</ul>
-<div class="card edge-o" style="padding:26px 30px;">
-<p class="tag">DO NOT READ INTO IT</p>
-<p class="cx">Cluster sizes and gaps between clusters mean little; a new perplexity can redraw the picture; even random noise can form clusters. Never base a claim about groups of people on t-SNE distances.</p>
+<div style="display:flex; flex-direction:row; gap:24px; align-items:flex-start;">
+<img class="anim" src="/_blob/ba841eb97b5ca64c5e87fbb5e30914ac" data-video="/_blob/e55c5cc3c74ff98b7ac10ce1229c98c1" alt="Animated audit on a t-SNE map of 1,797 real handwritten digits. The 130 mistakes of a logistic-regression model appear as red dots. Slice A, one style of 1, is 22% wrong versus 2%; slice B, odd 3s, is 67% wrong versus 3%. Overall accuracy 92.8% looks fine; the map shows who it fails." style="--i:1; width:1216px; height:438px;">
+<div class="anim" style="--i:2; width:424px; display:flex; flex-direction:column; gap:10px;">
+<p style="margin:0; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:22px; font-weight:600; letter-spacing:2px; color:#C62828;">THE PAPER’S OWN FIGURES</p>
+<img src="/_blob/04596bb3a07cb34e69748f04ccc52a05" alt="Domino figure: image and text encoders embed real photos; an error slice is found, skies without birds, where a bird classifier fails." style="width:424px; height:217px; border-radius:12px;">
+<img src="/_blob/4fafe2151b9df4f8a4772a785a529ca2" alt="Domino figure: a slice discovery method splits a dataset into slices; one slice has accuracy 53%, another 65%." style="width:424px; height:219px; border-radius:12px;">
+<p style="margin:0; font-size:20px; line-height:1.3; color:#6E7480;">Real photos: the bird model fails on <b style='color:#C62828;'>“skies without birds”</b>.</p>
 </div>
 </div>
-</div>
-<div class="foot"><p class="src">scikit-learn digits; Wattenberg, Viégas &amp; Johnson, “How to Use t-SNE Effectively”, Distill, 2016</p><p class="pg"></p></div>
-<aside>Responsible use of t-SNE in auditing: project the embeddings of a production model and colour by error. A tight cluster of errors often reveals a subgroup the model handles badly, which you then confirm with proper metrics. The plot finds the question; it does not answer it.</aside>
+<div class="foot"><p class="src" style="color:#121826;"><a href="https://arxiv.org/abs/2203.14960" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Eyuboglu et al., “Domino: Discovering Systematic Errors with Cross-Modal Embeddings”, ICLR 2022</a> · <a href="https://distill.pub/2016/misread-tsne/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">Wattenberg et al., Distill 2016</a> · <a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-decoration-color:rgba(198,40,40,0.55); text-underline-offset:4px;">scikit-learn digits</a></p><p class="pg" style="color:#121826;"></p></div>
+<aside>Left: a real audit on real handwritten digits. Logistic regression, five-fold cross-validation, 92.8% accuracy. Colour the t-SNE map by error and the mistakes clump: one way of writing 1 is wrong 22% of the time against 2%, and a group of odd 3s is wrong two times in three. Right: Domino (ICLR 2022) automates this with image and text embeddings and names the slice in words; in their figure a bird classifier fails on photos of skies without birds. In their benchmark Domino recovered 36% of 1,235 planted error slices. Replace digit styles with accents, skin tones or hospitals and this is how a model fails a subgroup while the average hides it. The map finds the question; metrics on the slice answer it.</aside>
 </section>
