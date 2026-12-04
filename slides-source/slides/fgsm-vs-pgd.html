@@ -1,21 +1,18 @@
 <section id="fgsm-vs-pgd">
 <div class="head">
-<p class="eyebrow">FGSM VS PGD · COMPUTED FOR THIS LECTURE</p>
+<p class="eyebrow">FGSM VS PGD · REAL MEDICAL AI</p>
 <h2 class="title">Accuracy collapses as the budget grows, and PGD always hits harder</h2>
 </div>
 <div class="row" style="gap:40px; align-items:center;">
-<img class="fig anim" style="width:1100px; height:519px;" src="/_blob/649e9d8fdfb6c91d241647e3fa599f2d" alt="Line chart of test accuracy against perturbation budget epsilon from 0 to 0.3. FGSM in blue and PGD in orange both fall from 97% to near 0%, with PGD slightly lower at every epsilon.">
-<div class="col" style="gap:20px;">
-<table class="t">
-<tr class="t-head"><th>ε</th><th>FGSM</th><th>PGD</th></tr>
-<tr><td>0</td><td>97.0%</td><td>97.0%</td></tr>
-<tr><td>0.10</td><td>63.7%</td><td>61.5%</td></tr>
-<tr><td>0.15</td><td>30.4%</td><td>25.4%</td></tr>
-<tr><td>0.20</td><td>8.7%</td><td>4.3%</td></tr>
-</table>
-<p class="small">On this linear model the loss is almost linear in x, so one FGSM step is nearly optimal and the gap is small. On deep networks the gap is large: models trained only against FGSM can still fall to PGD.</p>
+<img class="fig anim" style="--i:1; width:880px; height:415px;" src="/_blob/7288be0431eab8db9c8e1b46dc9f1d41" data-video="/_blob/cbea53ea019453fe79f44d0df5f5ff4d" alt="Animated line chart from Ma et al.: accuracy of a deep chest X-ray classifier against perturbation budget epsilon. Both lines start at 94.0% on clean images. At epsilon 0.3/255, FGSM (blue) leaves 16.3% and PGD (orange) 0.6%; at 1/255, FGSM leaves 1.9% and PGD 0.0%.">
+<div class="anim" style="--i:2; display:flex; flex-direction:column; gap:6px;">
+<p style="margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828;">REAL LIFE · SKIN-CANCER AI</p>
+<img src="/_blob/5d8cfc6851e4a21c9d0f147aef127cf4" data-video="/_blob/cf2d8650c39430d70faf14963aecb501" alt="Animation: a skin-lesion photo gets noise of epsilon 1/255 and still looks the same. Bars show the dermoscopy classifier's accuracy: 87.6% on clean images, 30.0% under FGSM, and 0.4% under PGD." style="width:744px; height:419px;">
+<p style="margin:0; font-size:28px; font-weight:700; line-height:1.3; color:#121826;">Same budget, ε = 1/255: FGSM leaves 30%, PGD leaves 0.4%</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Ma et al., Pattern Recognition 2021; Finlayson et al., Science 2019</i></p>
 </div>
 </div>
-<div class="foot"><p class="src">Same digits model as the previous slide; PGD with 20 steps, α = ε/4, random start; 540 test images</p><p class="pg"></p></div>
-<aside>Be honest with the audience about the size of the gap here: a logistic regression is the friendliest case for FGSM. The point of the comparison is the shape: both curves fall steeply, and the multi-step attack is never weaker. In Madry et al.’s experiments on deep nets, the difference between one-step and multi-step attacks is the reason PGD became the standard evaluation.</aside>
+<div class="anim" style="--i:3;display:flex;flex-direction:row;align-items:center;gap:20px;background:#EDE8DD;border-left:6px solid #F2895A;border-radius:14px;padding:12px 24px;translate:0 -23px"><p style="margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#121826;">WHY</p><p style="margin:0; font-size:26px; color:#121826;"><span style="color:#2559B8; font-weight:700;">FGSM</span> takes one big step in the gradient’s direction. <span style="color:#E87846; font-weight:700;">PGD</span> takes many small steps and re-checks the gradient each time, so it finds weak spots that one step misses.</p></div>
+<div class="foot"><p class="pg" style="transform:translate(-51px, 48px)"></p></div>
+<aside>Left, a real deep chest X-ray classifier from Ma et al. (Pattern Recognition 2021, Table 3, the 2-class model): 94.0% accurate on clean images. With a budget of only 0.3/255 per pixel, FGSM leaves 16.3% and PGD 0.6%; at 1/255, FGSM leaves 1.9% and PGD 0.0%. These are the paper’s published numbers; the chart has only these three budgets because those are the ones the paper reports in a table. For comparison, our own digits model fell more slowly (FGSM / PGD: 63.7 / 61.5% at ε = 0.10, 8.7 / 4.3% at 0.20) because a linear model is the friendliest case for FGSM. Right, the real-world version on a deep network: Ma and colleagues attacked a dermoscopy (skin-lesion) classifier with white-box L-infinity attacks of only ε = 1/255, a change of one grey level per pixel. Clean accuracy was 87.6%; one-step FGSM brought it to 30.0%; multi-step PGD brought it to 0.4%. Their fundoscopy and chest X-ray models fell to 0% under PGD. The motivation comes from Finlayson, Beam, Kohane and colleagues at Harvard, who used PGD on retina, chest X-ray and skin models and argued in Science that such attacks could be used for insurance fraud, for example making a benign mole read as malignant to justify a claim. The lesson in both panels: a defence tested only against FGSM can look strong and still fall to PGD, which is why PGD became the standard evaluation after Madry et al. The skin picture in the animation is drawn, not a patient image.</aside>
 </section>

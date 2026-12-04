@@ -623,35 +623,35 @@ body.shownotes #notes { display:block; }
 <section id="87e27884">
 <div class="head">
 <p class="eyebrow">THE ETHICAL ANGLE</p>
-<h2 class="title">The same mathematics serves medicine and fraud</h2>
+<h2 class="title">The same mathematics serves <span style="color:#1E8A5A;">medicine</span> and <span style="color:#C62828;">fraud</span></h2>
 </div>
 <div style="display:flex; flex-direction:column; gap:24px;">
 <div class="anim" style="--i:1; display:flex; flex-direction:row; align-items:center; gap:20px; background:#EDE8DD; border-radius:14px; padding:12px 24px;"><p style="margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#121826;">CAPABILITY</p><p style="margin:0; font-size:28px; font-weight:700; color:#121826; white-space:nowrap;">Photo-real faces (StyleGAN, 2019)</p><p style="margin:0 0px 0px auto; font-size:24px; color:#121826;">People spot them only <span class="hl">48.2%</span> of the time <i style="color:#4A5263;">(Nightingale &amp; Farid, PNAS 2022)</i></p></div>
 <div style="display:flex; flex-direction:row; gap:32px; align-items:stretch;">
-<div class="card edge-b anim" style="--i:2; flex:0 0 560px; padding:24px 28px; gap:10px;">
-<p class="tagb">BENEFICIAL · NO REAL PERSON</p>
+<div class="card edge-b anim" style="--i:2; border-top-color:#1E8A5A; flex:0 0 560px; padding:24px 28px; gap:10px;">
+<p class="tagb" style="color:#1E8A5A;">BENEFICIAL · NO REAL PERSON</p>
 <img src="media/86055279863d.png" alt="Illustration: a GAN produces faces of people who do not exist, which are used to train a face-recognition model, shown with a green check." style="width:504px; height:217px;">
 <p style="margin:0; font-size:26px; font-weight:700; color:#121826;">Face recognition trained on people who do not exist</p>
 <p style="margin:0; font-size:24px; color:#4A5263;"><i>Qiu et al., SynFace, ICCV 2021</i></p>
 </div>
 <div style="flex:1 1 0; display:flex; flex-direction:column; gap:12px;">
-<p class="anim" style="--i:3; margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#A6441A;">HARMFUL · FAKE PROFILE PHOTOS</p>
+<p class="anim" style="--i:3; margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828;">HARMFUL · FAKE PROFILE PHOTOS</p>
 <div style="display:flex; flex-direction:row; gap:20px;">
 <div class="anim" style="--i:3; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
 <img src="media/6690521b5e2a.png" alt="Illustration: a fake professional profile with a generated face sends connection requests to officials near a government building." style="width:336px; height:247px;">
-<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#A6441A;">2019 · ESPIONAGE</p>
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828;">2019 · ESPIONAGE</p>
 <p style="margin:0; font-size:26px; font-weight:700; color:#121826;">Fake persona courts officials</p>
 <p style="margin:0; font-size:24px; color:#4A5263;"><i>Satter, AP, June 2019</i></p>
 </div>
 <div class="anim" style="--i:4; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
 <img src="media/46063b13e1d9.png" alt="Illustration: a ring of fake accounts with generated faces all pushing the same post." style="width:336px; height:247px;">
-<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#A6441A;">2019 · INFLUENCE</p>
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828;">2019 · INFLUENCE</p>
 <p style="margin:0; font-size:26px; font-weight:700; color:#121826;">610 fake accounts, AI faces</p>
 <p style="margin:0; font-size:24px; color:#4A5263;"><i>Graphika &amp; DFRLab, 2019</i></p>
 </div>
 <div class="anim" style="--i:5; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
 <img src="media/5afaf91f06a8.png" alt="Illustration: three fake sales-rep profiles with generated faces messaging a customer." style="width:336px; height:247px;">
-<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#A6441A;">2022 · SALES</p>
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828;">2022 · SALES</p>
 <p style="margin:0; font-size:26px; font-weight:700; color:#121826;">1,000+ fake sales profiles</p>
 <p style="margin:0; font-size:24px; color:#4A5263;"><i>Stanford IO; Bond, NPR, 2022</i></p>
 </div>
@@ -663,15 +663,104 @@ body.shownotes #notes { display:block; }
 <aside>One row of the previous table, made concrete. Beneficial side: SynFace (Qiu et al., ICCV 2021) trains face recognition on GAN-generated faces, motivated by the consent problem of web-scraped face datasets; the picture shows the idea: a GAN makes faces of people who do not exist and a face-recognition model is trained on them. Harmful side, three documented cases. June 2019: the AP reported a LinkedIn persona, Katie Jones, that connected with Washington policy figures; several experts said the photo was GAN-made, and the account vanished after the AP contacted LinkedIn. December 2019: Facebook removed a network tied to The BL, which it linked to the Epoch Media Group (the publisher disputed the link); Graphika and the Atlantic Council’s DFRLab called it the first large-scale use of AI-generated profile photos they had seen. March 2022: Renée DiResta and Josh Goldstein at the Stanford Internet Observatory found more than 1,000 LinkedIn profiles with apparently GAN-made faces, used to drum up sales; NPR traced them to more than 70 businesses. All four pictures are drawn illustrations, not real profiles or screenshots. Tells investigators mention in such photos: eyes exactly centred, earrings that do not match, a smeared background. The strip at the top gives the PNAS result: in Nightingale and Farid’s study people classified StyleGAN2 faces correctly only 48.2% of the time, about chance, and also rated them 7.7% more trustworthy than real faces. This closes the case study. Ask the audience: should the StyleGAN authors have released the model? Point out that India’s 2026 IT Rules amendment now requires synthetic content to be labelled, which is a disclosure rule, not a ban on the technology. We come back to regulation at the end.</aside>
 </section>
 
+<section id="09b90122">
+<div class="head">
+<p class="eyebrow">THE ETHICAL ANGLE</p>
+<h2 class="title">The same mathematics serves <span style="color:#1E8A5A;">medicine</span> and <span style="color:#C62828;">fraud</span></h2>
+</div>
+<div style="display:flex; flex-direction:column; gap:24px;">
+<div class="anim" style="--i:1; display:flex; flex-direction:row; align-items:center; gap:20px; background:#EDE8DD; border-radius:14px; padding:12px 24px;"><p style="margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#121826;">CAPABILITY</p><p style="margin:0; font-size:28px; font-weight:700; color:#121826; white-space:nowrap;">Face and voice swapping</p><p style="margin:0 0px 0px auto; font-size:24px; color:#121826;">Same model either way: <span class="hl">consent</span> decides which side it lands on</p></div>
+<div style="display:flex; flex-direction:row; gap:24px;">
+<p class="anim" style="--i:2; flex:1 1 0; margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#1E8A5A; border-bottom:4px solid #1E8A5A; padding-bottom:8px;">BENEFICIAL</p>
+<p class="anim" style="--i:4; flex:1 1 0; margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828; border-bottom:4px solid #C62828; padding-bottom:8px;">HARMFUL</p>
+</div>
+<div style="display:flex; flex-direction:row; gap:24px;">
+<div class="anim" style="--i:2; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<img src="media/19b94110ebdc.png" alt="Illustration: a film frame where an actor's lips are re-synced so a swear word becomes “freaking”, moving the rating from R to PG-13." style="width:380px; height:280px;">
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#1E8A5A;">2022 · FILM DUBBING</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Fall: 30+ swear words re-lipped, no reshoots</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Flawless TrueSync; Variety, Aug 2022</i></p>
+</div>
+<div class="anim" style="--i:3; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<img src="media/ca7df6a967c7.png" alt="Illustration: a phone records 15 minutes of a person's speech, and later the person speaks through a synthetic voice that still sounds like them." style="width:380px; height:280px;">
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#1E8A5A;">2023 · VOICE BANKING</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Save your own voice before ALS takes it</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Apple Personal Voice, iOS 17, 2023</i></p>
+</div>
+<div class="anim" style="--i:4; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<div style="position:relative; width:380px; height:240px;">
+<img src="media/f1e5ac21fad4.jpg" alt="Real, unedited photo of influencer Zara Patel, whose video was altered." style="position:absolute; left:0px; top:0px; width:182px; height:200px; border-radius:12px; object-fit:cover;">
+<img src="media/5639c71a34b0.jpg" alt="Real, unedited photo of actor Rashmika Mandanna, whose face was swapped onto the video without her consent." style="position:absolute; left:198px; top:0px; width:182px; height:200px; border-radius:12px; object-fit:cover;">
+<svg class="fadein" aria-label="Animation: a pink scan line sweeps down the original photo, the face region is outlined, and dots carry it along an arc into the outlined face on the second photo." width="380" height="200" viewBox="0 0 380 200" style="--i:4; position:absolute; left:0px; top:0px; width:380px; height:200px;">
+<ellipse cx="90" cy="84" rx="37" ry="50" fill="none" stroke="#F028A0" stroke-width="4" stroke-dasharray="10 7"/>
+<ellipse cx="290" cy="72" rx="29" ry="40" fill="none" stroke="#F028A0" stroke-width="4" stroke-dasharray="10 7"/>
+<rect x="0" y="0" width="182" height="5" fill="#F028A0" opacity="0.85"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M0 0 L0 195"/></rect>
+<circle cx="90" cy="84" r="8" fill="#F028A0" stroke="#FFFFFF" stroke-width="2"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M0 0 C 40 -76, 160 -80, 200 -12"/></circle><circle cx="90" cy="84" r="8" fill="#F028A0" stroke="#FFFFFF" stroke-width="2"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite" path="M0 0 C 40 -76, 160 -80, 200 -12"/></circle><circle cx="90" cy="84" r="8" fill="#F028A0" stroke="#FFFFFF" stroke-width="2"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M0 0 C 40 -76, 160 -80, 200 -12"/></circle><circle cx="90" cy="84" r="8" fill="#F028A0" stroke="#FFFFFF" stroke-width="2"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite" path="M0 0 C 40 -76, 160 -80, 200 -12"/></circle>
+</svg>
+<p style="position:absolute; left:0px; top:206px; width:182px; margin:0; text-align:center; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#121826;">ORIGINAL</p>
+<p style="position:absolute; left:198px; top:206px; width:182px; margin:0; text-align:center; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828;">FACE USED</p>
+</div>
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828;">2023 · FACE SWAP</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Rashmika Mandanna’s face put on Zara Patel’s video</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>MeitY advisory, Nov 2023; Delhi Police, Jan 2024</i></p>
+</div>
+<div class="anim" style="--i:5; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<img src="media/67d3c8a362b7.png" alt="Illustration: a phone call from a cloned “Boss” voice leads to a €220,000 bank transfer within one hour." style="width:380px; height:280px;">
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828;">2019 · CEO VOICE FRAUD</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Cloned boss’s voice: €220,000 in an hour</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Euler Hermes via WSJ, Aug 2019</i></p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="src">Variety, Aug 2022 · Apple Newsroom, 16 May 2023 · MeitY, 7 Nov 2023; Delhi Police IFSO, 20 Jan 2024 · Wall Street Journal, 30 Aug 2019</p><p class="pg"></p></div>
+<aside>Another row of the table, made concrete; three pictures are drawn illustrations; the face-swap card shows two real, unedited photos of the women involved, not the fake video itself. Beneficial side. Film dubbing: the 2022 thriller Fall faced an R rating because of its swearing; director Scott Mann, who is also co-CEO of Flawless, used its TrueSync visual-dubbing system to re-sync the actors’ lips to milder words such as “freaking” in more than 30 places, with no reshoots, and the film was rated PG-13. The same tool was built to dub films into other languages. Voice banking: Apple’s Personal Voice, announced in May 2023 for iOS 17, lets people at risk of losing their speech, for example after an ALS diagnosis, record about 15 minutes of audio and later speak in a synthetic voice that sounds like them; it is trained on the device. Harmful side. Non-consensual face swap: in November 2023 a video of British-Indian influencer Zara Patel was altered to carry actor Rashmika Mandanna’s face and went viral; MeitY issued an advisory to platforms on 7 November, and Delhi Police arrested the creator in Andhra Pradesh on 20 January 2024. Neither woman consented, which is the whole point. CEO voice fraud: in March 2019 the head of a UK energy company got a call in what sounded like his German boss’s voice, with the right accent and “melody”, asking for €220,000 to a Hungarian supplier within the hour; he paid. The insurer Euler Hermes told the Wall Street Journal it believed AI voice software was used. Ask the audience: what single question would have stopped each harm? Consent for the face swap, a call-back on a known number for the fraud.</aside>
+</section>
+
+<section id="227dd459">
+<div class="head">
+<p class="eyebrow">THE ETHICAL ANGLE</p>
+<h2 class="title">The same mathematics serves <span style="color:#1E8A5A;">medicine</span> and <span style="color:#C62828;">harm</span></h2>
+</div>
+<div style="display:flex; flex-direction:column; gap:24px;">
+<div class="anim" style="--i:1; display:flex; flex-direction:row; align-items:center; gap:20px; background:#EDE8DD; border-radius:14px; padding:12px 24px;"><p style="margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#121826;">CAPABILITY</p><p style="margin:0; font-size:28px; font-weight:700; color:#121826; white-space:nowrap;">Data augmentation</p><p style="margin:0 0px 0px auto; font-size:24px; color:#121826;">Synthetic data helps when it <span class="hl">fills a gap</span>, harms when it hides one</p></div>
+<div style="display:flex; flex-direction:row; gap:24px;">
+<p class="anim" style="--i:2; flex:1 1 0; margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#1E8A5A; border-bottom:4px solid #1E8A5A; padding-bottom:8px;">BENEFICIAL</p>
+<p class="anim" style="--i:4; flex:1 1 0; margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828; border-bottom:4px solid #C62828; padding-bottom:8px;">HARMFUL</p>
+</div>
+<div style="display:flex; flex-direction:row; gap:24px;">
+<div class="anim" style="--i:2; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<video src="media/811d0cdd6914.mp4" poster="media/105ae7914c37.png" playsinline preload="metadata" style="width:380px; height:280px;; object-fit:contain;" aria-label="Animation: 182 real liver-lesion CT crops go into a GAN, which makes many synthetic lesion crops. Sensitivity bars: 78.6% with real data only, 85.7% with synthetic data added." data-autoplay muted loop></video>
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#1E8A5A;">2018 · LIVER LESIONS</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">GAN-made CT lesions lift sensitivity from 78.6% to 85.7%</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Frid-Adar et al., Neurocomputing 2018</i></p>
+</div>
+<div class="anim" style="--i:3; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<video src="media/83da784607db.mp4" poster="media/25c5501b92cf.png" playsinline preload="metadata" style="width:380px; height:280px;; object-fit:contain;" aria-label="Animation: training images per patient group. The well-represented groups have tall grey bars of real images; the under-represented groups have short grey bars topped up with green diffusion-made images." data-autoplay muted loop></video>
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#1E8A5A;">2024 · FAIRER DIAGNOSIS</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Synthetic scans for under-represented patients narrow the accuracy gap</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Ktena et al., Nature Medicine 2024</i></p>
+</div>
+<div class="anim" style="--i:4; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<video src="media/8dfe4009a92f.mp4" poster="media/fca60b4a2021.png" playsinline preload="metadata" style="width:380px; height:280px;; object-fit:contain;" aria-label="Animation: a real brain scan with a tumour goes through a CycleGAN trained only on healthy target scans; the translated scan shows no tumour." data-autoplay muted loop></video>
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828;">2018 · HALLUCINATED SCANS</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">An image translator erased tumours to make scans look healthy</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Cohen et al., MICCAI 2018</i></p>
+</div>
+<div class="anim" style="--i:5; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<video src="media/76389fe48fcf.mp4" poster="media/a0c92c433401.png" playsinline preload="metadata" style="width:380px; height:280px;; object-fit:contain;" aria-label="Animation: three distributions. The real data curve is wide with rare cases in its tails; each later generation, trained on the previous model's output, is narrower, and by generation n the tails are gone." data-autoplay muted loop></video>
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828;">2024 · MODEL COLLAPSE</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Train on generated data and the rare cases vanish first</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Shumailov et al., Nature 2024</i></p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="src">Frid-Adar et al., Neurocomputing 321, 2018 · Ktena et al., Nature Medicine 30, 2024 · Cohen, Luck &amp; Honari, MICCAI 2018 · Shumailov et al., Nature 631, 2024</p><p class="pg"></p></div>
+<aside>The data augmentation row of the table, with four published cases; all four pictures are short looping animations drawn to show the papers’ set-ups. Beneficial side. Liver lesions: Frid-Adar and colleagues at Tel Aviv University and Sheba Medical Center had only 182 CT liver lesions (cysts, metastases and hemangiomas). They trained GANs to make synthetic lesion patches and added them to training. With classic augmentation alone the classifier reached 78.6% sensitivity and 88.4% specificity; with the GAN images it reached 85.7% and 92.4%. Fairer diagnosis: Ktena and colleagues at Google DeepMind used diffusion models to generate extra images for under-represented conditions and patient groups in histopathology, chest X-rays and dermatology. Mixing synthetic with real data made the classifiers more robust in all three tasks and raised accuracy for the under-represented groups, especially on data from new hospitals. Harmful side. Hallucinated scans: Cohen, Luck and Honari at Mila showed that image-translation models such as CycleGAN, trained to match a target distribution, will add or remove features to match it. When the target scans had no tumours, the translated scans lost their tumours; with too many, tumours appeared. Their advice is that translated images should not be used for diagnosis. Model collapse: Shumailov and colleagues showed in Nature that models trained again and again on the output of earlier models forget the real distribution, and the tails go first. In medicine the tails are the rare diseases. Co-author Yarin Gal has said this is not a risk when synthetic data is added once to a training set, as in the medical cases on the left. Ask the audience: what check would catch the harmful cases? Test on real held-out scans, never only on generated ones.</aside>
+</section>
+
 <section id="fail-divider" class="dark" style="justify-content:center; gap:32px;">
 <p class="divnum anim">03 · FAILURE CASES</p>
 <h1 class="display anim" style="--i:1; max-width:1500px;">When AI fails, with the papers that showed it</h1>
-<div class="pills anim" style="--i:2;">
-<p class="pill po">Adversarial attacks: FGSM, PGD</p>
-<p class="pill po">Detectors that fail</p>
-<p class="pill pb">Copyright → data protection</p>
-<p class="pill pb">Bias</p>
-</div>
 <div class="foot"><p class="src">Part 3 of 5</p><p class="pg"></p></div>
 <aside>This part is the evidence base. For each failure we show the mechanism, a paper, and where possible a small experiment computed for this lecture so the numbers are real and reproducible.</aside>
 </section>
@@ -681,32 +770,11 @@ body.shownotes #notes { display:block; }
 <p class="eyebrow">ADVERSARIAL EXAMPLES</p>
 <h2 class="title">A change too small to see can flip a confident prediction</h2>
 </div>
-<div class="cards" style="align-items:center; gap:24px;">
-<div class="card edge-b anim" style="--i:1; align-items:center;">
-<p class="big" style="color:#2559B8;">57.7%</p>
-<p class="ct">“panda”</p>
-<p class="cx">original image</p>
+<div style="display:flex; flex-direction:column; align-items:center; gap:24px;">
+<video src="media/e7b6540eb4bb.mp4" poster="media/ad4a84aa626a.png" playsinline preload="metadata" class="anim" style="--i:1; width:1440px; height:540px;; object-fit:contain;" aria-label="Animation of an attack on a deepfake detector. Left: a face photo is scanned and the detector labels it FAKE. Middle: a noise pattern with epsilon 4/255, shown 30 times stronger so it can be seen. The noise slides onto the photo; the result on the right looks the same as the original, but when scanned the detector now labels it REAL, marked fooled." data-autoplay muted loop></video>
 </div>
-<p class="statement" style="flex:0 0 auto;">+</p>
-<div class="card anim" style="--i:2; align-items:center;">
-<p class="big" style="color:#1B2233;">ε = 0.007</p>
-<p class="ct">sign of the gradient</p>
-<p class="cx">invisible noise pattern</p>
-</div>
-<p class="statement" style="flex:0 0 auto;">=</p>
-<div class="card edge-o anim" style="--i:3; align-items:center;">
-<p class="big">99.3%</p>
-<p class="ct">“gibbon”</p>
-<p class="cx">same-looking image</p>
-</div>
-</div>
-<div class="cards3">
-<div class="card" style="padding:24px 28px;"><p class="tag">THREAT MODEL</p><p class="cx">White-box: attacker sees gradients. Black-box: only queries or a substitute model.</p></div>
-<div class="card" style="padding:24px 28px;"><p class="tag">GOAL</p><p class="cx">Untargeted: any wrong label. Targeted: a label the attacker chooses.</p></div>
-<div class="card" style="padding:24px 28px;"><p class="tag">BUDGET</p><p class="cx">‖δ‖_p ≤ ε, usually L∞ (max per-pixel change) or L2.</p></div>
-</div>
-<div class="foot"><p class="src">Szegedy et al., ICLR 2014; Goodfellow, Shlens &amp; Szegedy, ICLR 2015 (GoogLeNet on ImageNet, Fig. 1)</p><p class="pg"></p></div>
-<aside>The panda example is Figure 1 of the FGSM paper. The perturbation has magnitude 0.007 per pixel, which is below the 8-bit quantisation step of most images, yet the network moves from 57.7% panda to 99.3% gibbon. Szegedy et al. first reported the phenomenon a year earlier and also showed that adversarial examples transfer between models trained separately.</aside>
+<div class="foot"><p class="src">Hussain et al., WACV 2021 (Adversarial Deepfakes) · Goodfellow, Shlens &amp; Szegedy, ICLR 2015 · Szegedy et al., ICLR 2014</p><p class="pg"></p></div>
+<aside>The animation is an illustration of the attack, not a run of a real detector. The photo stands in for a deepfake frame. A detector first labels it FAKE. We then add a noise pattern whose every pixel change is at most 4 out of 255 levels; it is shown here 30 times stronger, because at true strength you cannot see it. The new image looks identical, yet the detector now says REAL. Hussain and colleagues at UC San Diego did exactly this to published deepfake detectors such as XceptionNet at WACV 2021, adding adversarial noise to every frame of fake videos so that they were classified as real, and the attack still worked after video compression and in a black-box setting. The strip at the bottom is the classic case from Goodfellow et al.: a perturbation of 0.007 per pixel turns GoogLeNet’s 57.7% “panda” into a 99.3% “gibbon”. Szegedy et al. first reported the effect in 2014 and showed it transfers between models. Vocabulary for the next slides: in a white-box attack the attacker can see the model’s gradients, in a black-box attack only its outputs. An untargeted attack wants any wrong label, a targeted one a label of the attacker’s choice. The budget ε limits the change, usually as the largest change to any pixel (L-infinity) or as the L2 norm.</aside>
 </section>
 
 <section id="fgsm-math">
@@ -715,76 +783,40 @@ body.shownotes #notes { display:block; }
 <h2 class="title">FGSM takes one step uphill on the loss, in every pixel at once</h2>
 </div>
 <div class="anim" style="--i:1; background:#EDE8DD; border-left:6px solid #F2895A; border-radius:16px; padding:16px 28px; display:flex; flex-direction:row; justify-content:center;"><img src="media/7f0febe0e824.png" alt="x_adv = clip to [0,1] of ( x + ε · sign( gradient over x of J(θ, x, y) ) )" style="width:577px; height:67px;"></div>
-<div class="row" style="gap:48px;">
-<div class="col">
-<p class="label">WHY SO FEW PIXELS ARE ENOUGH</p>
-<p class="small">For a linear unit, wᵀ(x + η) = wᵀx + wᵀη. Choose η = ε·sign(w): the output moves by ε·‖w‖₁, which grows with the number of input dimensions n while each pixel moves only ε. Goodfellow et al. call this the linearity hypothesis: deep nets are “too linear” to resist.</p>
-</div>
-<div class="col">
-<p class="label">IN CODE (PYTORCH)</p>
-<p class="eqs" style="background:#EDE8DD; padding:24px 28px; border-radius:16px;">x.requires_grad_(True)<br>loss = F.cross_entropy(model(x), y)<br>loss.backward()<br>x_adv = (x + eps * x.grad.sign()).clamp(0, 1)</p>
-</div>
+<div class="row" style="gap:48px; align-items:center; justify-content:center;">
+<video src="media/833e00a5115c.mp4" poster="media/6a76a92c7470.png" playsinline preload="metadata" class="anim" style="--i:2; width:1440px; height:504px;; object-fit:contain;" aria-label="Animation in two panels. Left: the input space split by a decision boundary into a blue FAKE region and an orange REAL region. The image x, shown as the face photo, sits in the FAKE region and the detector says FAKE. The gradient of the loss is drawn as an arrow pointing across the boundary. A pink square of half-width epsilon appears around x, the L-infinity budget, and the arrow snaps to the square's corner: that corner is the sign of the gradient. x moves to the corner, becomes x_adv, crosses the boundary and the label changes to “detector: REAL (fooled)”; the same-looking photo appears beside x_adv. Right: twelve pixel gradients of different sizes and signs become equal-height bars after the sign function, then tiny bars after multiplying by epsilon. The score change w transpose eta equals epsilon times the L1 norm of w, and a bar grows as the pixel count n runs from 12 to 150,528." data-autoplay muted loop></video>
 </div>
 <div class="foot"><p class="src">Goodfellow, Shlens &amp; Szegedy, “Explaining and Harnessing Adversarial Examples”, ICLR 2015</p><p class="pg"></p></div>
-<aside>One forward pass, one backward pass, and the attack is done: that speed is why FGSM was also proposed for adversarial training (mix FGSM examples into each batch). The sign operation makes this the steepest-ascent step under an L-infinity budget.</aside>
+<aside>Walk through the animation. Left panel: the image x is a point in input space, on the FAKE side of a deepfake detector’s decision boundary (the face photo from the previous slide). The gradient of the loss with respect to the input, ∇ₓJ, points the way the loss rises fastest, towards the boundary. FGSM is allowed to change each pixel by at most ε, so the allowed region is a square (an L-infinity ball) around x. Taking the sign of the gradient sends x to a corner of that square, the point in the square that raises a linear loss the most. That one step is enough to cross the boundary, and the detector now says REAL: it has been fooled, though the photo looks the same. Right panel: per pixel, the gradients have different sizes and signs; the sign function makes them all ±1, and multiplying by ε makes each change tiny. Why does a tiny change work? For a linear unit, wᵀ(x + η) = wᵀx + wᵀη. With η = ε·sign(w) the output moves by ε·‖w‖₁, which grows with the number of input dimensions n, while each pixel moves only ε. A 224 × 224 colour image has 150,528 inputs, so many tiny nudges add up. Goodfellow et al. call this the linearity hypothesis: deep nets are “too linear” to resist. One forward pass and one backward pass and the attack is done, which is why FGSM was also proposed for adversarial training. The pictures are a schematic, not output from a trained network.</aside>
 </section>
 
 <section id="fgsm-demo">
 <div class="head">
 <p class="eyebrow">LIVE RESULT · COMPUTED FOR THIS LECTURE</p>
-<h2 class="title">FGSM turns a 99.8% “3” into an “8”</h2>
+<h2 class="title">A tiny FGSM change turns the answer 4 into 7</h2>
 </div>
-<img class="fig anim" style="width:1277px; height:470px; align-self:center;" src="media/9c14fbb1d0b2.png" alt="Three 8 by 8 pixel panels: the input digit 3 classified as 3 with 99.8% confidence; the FGSM sign pattern scaled by epsilon 0.24 in blue and orange; the perturbed image classified as 8 with 40.4% confidence.">
-<p class="body">Model: logistic regression on the scikit-learn 8×8 digits, <span class="hlb">97.0%</span> clean test accuracy. The smallest ε that flips this digit is <span class="hl">0.24</span>. With only 64 inputs, ε must be large; on a 224×224×3 image, 0.007 was enough, as the linearity hypothesis predicts.</p>
-<div class="foot"><p class="src">Experiment: scikit-learn digits, 70/30 split, multinomial logistic regression, L∞ FGSM; code in the GitHub repository</p><p class="pg"></p></div>
-<aside>The middle panel is the attack itself: blue pixels are pushed darker, orange lighter (or the reverse), each by exactly ε. Compare the right panel with the input: the attack adds faint ink down the left side, roughly what separates a 3 from an 8. The perturbation is not random noise; it follows the model’s own decision boundary.</aside>
-</section>
-
-<section id="pgd-math">
-<div class="head">
-<p class="eyebrow">PROJECTED GRADIENT DESCENT</p>
-<h2 class="title">PGD repeats small FGSM steps and projects back into the ε-ball</h2>
-</div>
-<div class="anim" style="--i:1; background:#EDE8DD; border-left:6px solid #F2895A; border-radius:16px; padding:16px 28px; display:flex; flex-direction:row; justify-content:center;"><img src="media/b6ccffe81fa8.png" alt="x^0 = x + U(−ε, ε); x^(t+1) = projection onto B_∞(x, ε) of ( x^t + α · sign( ∇_x J(θ, x^t, y) ) )" style="width:628px; height:117px;"></div>
-<div class="row" style="gap:48px;">
-<div class="col">
-<p class="label">THE ROBUST-OPTIMISATION VIEW</p>
-<div style="background:#EDE8DD; border-left:6px solid #F2895A; border-radius:16px; padding:16px 28px; display:flex; flex-direction:row; justify-content:center;"><img src="media/dd631f00bbec.png" alt="min over θ of E over (x, y) of [ max over ‖δ‖_∞ ≤ ε of L(θ, x + δ, y) ]" style="width:452px; height:77px;"></div>
-<p class="small">The inner max is the attack (PGD). The outer min is adversarial training. Madry et al. argue PGD is the strongest first-order adversary, so a model that resists it resists first-order attacks generally.</p>
-</div>
-<div class="col">
-<p class="label">SETTINGS FROM THE PAPER</p>
-<ul class="bul-s">
-<li>MNIST: ε = 0.3, 40 to 100 steps, α = 0.01</li>
-<li>CIFAR-10: ε = 8/255, 7 steps for training, α = 2/255</li>
-<li>Random restarts find stronger examples than one run</li>
-</ul>
-</div>
-</div>
-<div class="foot"><p class="src">Madry, Makelov, Schmidt, Tsipras &amp; Vladu, “Towards Deep Learning Models Resistant to Adversarial Attacks”, ICLR 2018</p><p class="pg"></p></div>
-<aside>Π is the projection: after each step, clip every pixel back to within ε of the original image and into the valid range [0, 1]. FGSM is the special case of one step with α = ε and no random start. The min-max formulation should look familiar: it has the same shape as the GAN objective from part two.</aside>
+<video src="media/02f48e1d0b54.mp4" poster="media/d2738b0b9895.png" playsinline preload="metadata" class="fig anim" style="width:1600px; height:560px; align-self:center;; object-fit:contain;" aria-label="Animation. Input: the handwritten equation a = (v − u)/t = (30 − 10)/5 = 4 m/s². The handwritten answer digit 4 is outlined and shown as the 8 by 8 grid the model sees; the model reads 4 with 97.8% confidence, so the MODEL OUTPUT box shows a = 4 m/s², marked correct. An FGSM noise pattern, epsilon times the sign of the gradient with epsilon 0.16, shown as blue and orange blocks, slides onto the 4. The handwriting gains a faint grey haze, the model now reads 7 with 61.2% confidence, and the MODEL OUTPUT box turns red: a = 7 m/s², marked wrong." data-autoplay muted loop></video>
+<div class="foot"><p class="src">Logistic-regression digit reader trained on the UCI handwritten digits (8 × 8); FGSM as in Goodfellow et al., ICLR 2015</p><p class="pg"></p></div>
+<aside>This is a real run, not a mock-up. The digit reader is the same logistic-regression model used for the other live results in this section, trained on the UCI handwritten digits, which are 8 × 8 grids of ink density. We cut the answer digit out of the handwritten equation, scaled it to 8 × 8 and gave it to the model: it reads 4 with 97.8% confidence. FGSM then adds ε · sign(∇ₓJ) with ε = 0.16 of the ink range to each of the 64 cells. Each cell changes by at most that much, which on the page is only a faint grey haze around the 4, yet the model now reads 7 with 61.2% confidence, and the worked answer becomes a = 7 m/s². Below ε = 0.14 the model still reads 4. The physics is right, the handwriting is still clearly a 4 to any student, and the machine’s answer is wrong. On the earlier version of this slide, the same model turned a 99.8% “3” into an “8” at ε = 0.24.</aside>
 </section>
 
 <section id="fgsm-vs-pgd">
 <div class="head">
-<p class="eyebrow">FGSM VS PGD · COMPUTED FOR THIS LECTURE</p>
+<p class="eyebrow">FGSM VS PGD · REAL MEDICAL AI</p>
 <h2 class="title">Accuracy collapses as the budget grows, and PGD always hits harder</h2>
 </div>
 <div class="row" style="gap:40px; align-items:center;">
-<img class="fig anim" style="width:1100px; height:519px;" src="media/649e9d8fdfb6.png" alt="Line chart of test accuracy against perturbation budget epsilon from 0 to 0.3. FGSM in blue and PGD in orange both fall from 97% to near 0%, with PGD slightly lower at every epsilon.">
-<div class="col" style="gap:20px;">
-<table class="t">
-<tr class="t-head"><th>ε</th><th>FGSM</th><th>PGD</th></tr>
-<tr><td>0</td><td>97.0%</td><td>97.0%</td></tr>
-<tr><td>0.10</td><td>63.7%</td><td>61.5%</td></tr>
-<tr><td>0.15</td><td>30.4%</td><td>25.4%</td></tr>
-<tr><td>0.20</td><td>8.7%</td><td>4.3%</td></tr>
-</table>
-<p class="small">On this linear model the loss is almost linear in x, so one FGSM step is nearly optimal and the gap is small. On deep networks the gap is large: models trained only against FGSM can still fall to PGD.</p>
+<video src="media/cbea53ea0194.mp4" poster="media/7288be0431ea.png" playsinline preload="metadata" class="fig anim" style="--i:1; width:880px; height:415px;; object-fit:contain;" aria-label="Animated line chart from Ma et al.: accuracy of a deep chest X-ray classifier against perturbation budget epsilon. Both lines start at 94.0% on clean images. At epsilon 0.3/255, FGSM (blue) leaves 16.3% and PGD (orange) 0.6%; at 1/255, FGSM leaves 1.9% and PGD 0.0%." data-autoplay muted loop></video>
+<div class="anim" style="--i:2; display:flex; flex-direction:column; gap:6px;">
+<p style="margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828;">REAL LIFE · SKIN-CANCER AI</p>
+<video src="media/cf2d8650c394.mp4" poster="media/5d8cfc6851e4.png" playsinline preload="metadata" style="width:744px; height:419px;; object-fit:contain;" aria-label="Animation: a skin-lesion photo gets noise of epsilon 1/255 and still looks the same. Bars show the dermoscopy classifier's accuracy: 87.6% on clean images, 30.0% under FGSM, and 0.4% under PGD." data-autoplay muted loop></video>
+<p style="margin:0; font-size:28px; font-weight:700; line-height:1.3; color:#121826;">Same budget, ε = 1/255: FGSM leaves 30%, PGD leaves 0.4%</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Ma et al., Pattern Recognition 2021; Finlayson et al., Science 2019</i></p>
 </div>
 </div>
-<div class="foot"><p class="src">Same digits model as the previous slide; PGD with 20 steps, α = ε/4, random start; 540 test images</p><p class="pg"></p></div>
-<aside>Be honest with the audience about the size of the gap here: a logistic regression is the friendliest case for FGSM. The point of the comparison is the shape: both curves fall steeply, and the multi-step attack is never weaker. In Madry et al.’s experiments on deep nets, the difference between one-step and multi-step attacks is the reason PGD became the standard evaluation.</aside>
+<div class="anim" style="--i:3;display:flex;flex-direction:row;align-items:center;gap:20px;background:#EDE8DD;border-left:6px solid #F2895A;border-radius:14px;padding:12px 24px;translate:0 -23px"><p style="margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#121826;">WHY</p><p style="margin:0; font-size:26px; color:#121826;"><span style="color:#2559B8; font-weight:700;">FGSM</span> takes one big step in the gradient’s direction. <span style="color:#E87846; font-weight:700;">PGD</span> takes many small steps and re-checks the gradient each time, so it finds weak spots that one step misses.</p></div>
+<div class="foot"><p class="pg" style="transform:translate(-51px, 48px)"></p></div>
+<aside>Left, a real deep chest X-ray classifier from Ma et al. (Pattern Recognition 2021, Table 3, the 2-class model): 94.0% accurate on clean images. With a budget of only 0.3/255 per pixel, FGSM leaves 16.3% and PGD 0.6%; at 1/255, FGSM leaves 1.9% and PGD 0.0%. These are the paper’s published numbers; the chart has only these three budgets because those are the ones the paper reports in a table. For comparison, our own digits model fell more slowly (FGSM / PGD: 63.7 / 61.5% at ε = 0.10, 8.7 / 4.3% at 0.20) because a linear model is the friendliest case for FGSM. Right, the real-world version on a deep network: Ma and colleagues attacked a dermoscopy (skin-lesion) classifier with white-box L-infinity attacks of only ε = 1/255, a change of one grey level per pixel. Clean accuracy was 87.6%; one-step FGSM brought it to 30.0%; multi-step PGD brought it to 0.4%. Their fundoscopy and chest X-ray models fell to 0% under PGD. The motivation comes from Finlayson, Beam, Kohane and colleagues at Harvard, who used PGD on retina, chest X-ray and skin models and argued in Science that such attacks could be used for insurance fraud, for example making a benign mole read as malignant to justify a claim. The lesson in both panels: a defence tested only against FGSM can look strong and still fall to PGD, which is why PGD became the standard evaluation after Madry et al. The skin picture in the animation is drawn, not a patient image.</aside>
 </section>
 
 <section id="physical-attacks">
@@ -792,65 +824,34 @@ body.shownotes #notes { display:block; }
 <p class="eyebrow">OUT OF THE LAB</p>
 <h2 class="title">Adversarial examples survive printing, cameras and changing viewpoints</h2>
 </div>
-<div class="cards3">
-<div class="card edge-o anim" style="--i:1;">
-<p class="tag">ROAD SIGNS</p>
-<p class="ct">Stickers on a stop sign</p>
-<p class="cx">Black-and-white stickers made a real stop sign read as “Speed Limit 45” in 100% of lab images and 84.8% of frames from a drive-by video.</p>
-<p class="tagb">Eykholt et al., CVPR 2018</p>
+<div style="display:flex; flex-direction:row; gap:24px;">
+<div class="anim" style="--i:1; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<img src="media/74061e3426b3.png" alt="Real photos from the RP2 authors: a stop sign, and the same sign with the black, white and coloured sticker pattern produced by their attack; the AI no longer sees a stop sign." style="width:380px; height:280px;">
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#A6441A;">ROAD SIGNS</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Stickers: stop sign read as “Limit 45”</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Eykholt et al., CVPR 2018</i></p>
 </div>
-<div class="card edge-o anim" style="--i:2;">
-<p class="tag">FACE RECOGNITION</p>
-<p class="ct">Printed eyeglass frames</p>
-<p class="cx">Patterned glasses let a wearer dodge recognition or be identified as a chosen person.</p>
-<p class="tagb">Sharif et al., ACM CCS 2016</p>
+<div class="anim" style="--i:2; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<video src="media/401505678d63.mp4" poster="media/fc6e13a68484.png" playsinline preload="metadata" style="width:380px; height:280px;; object-fit:contain;" aria-label="Animation: a 35 mph speed-limit sign on a pole with a short strip of black tape extending the middle of the 3. The car's dashboard sign icon changes from LIMIT 35 to LIMIT 85, and the speedometer needle swings from 35 to 85 mph: the car reads 85 and speeds up." data-autoplay muted loop></video>
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#A6441A;">CARS</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">2-inch tape: a Tesla read 35 mph as 85</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>McAfee, Feb 2020</i></p>
 </div>
-<div class="card edge-o anim" style="--i:3;">
-<p class="tag">3D OBJECTS</p>
-<p class="ct">A turtle seen as a rifle</p>
-<p class="cx">Expectation over Transformation produced a 3D-printed turtle that ImageNet models labelled “rifle” from most angles.</p>
-<p class="tagb">Athalye et al., ICML 2018</p>
+<div class="anim" style="--i:3; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<img src="media/846e7a42c3ae.png" alt="Illustration: a person wearing glasses with a colourful printed pattern; the face-recognition system identifies them as a different person, Person B." style="width:380px; height:280px;">
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#A6441A;">FACE RECOGNITION</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Printed glasses: recognised as someone else</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Sharif et al., ACM CCS 2016</i></p>
 </div>
-</div>
-<p class="body">Safety-critical settings, such as driving, airport gates and phone unlock, inherit these weaknesses.</p>
-<div class="foot"><p class="src">Eykholt et al., CVPR 2018; Sharif et al., CCS 2016; Athalye, Engstrom, Ilyas &amp; Kwok, ICML 2018</p><p class="pg"></p></div>
-<aside>The trick that makes physical attacks work is optimising over a distribution of transformations (angle, distance, lighting, printing error) instead of one fixed image. That is the Expectation over Transformation idea, and it is still PGD underneath, just with the gradient averaged over random transformations.</aside>
-</section>
-
-<section id="detector-attacks">
-<div class="head">
-<p class="eyebrow">ADVERSARIAL ATTACK → FAILED DETECTOR</p>
-<h2 class="title">Deepfake detectors are classifiers, so PGD works on them too</h2>
-</div>
-<div class="fadein" style="position:relative; width:1664px; height:170px;">
-<div class="card edge-o" style="position:absolute; left:0px; top:0px; width:440px; height:170px; padding:24px 28px; justify-content:center;">
-<p class="ct">Deepfake image</p><p class="cx">detector: 97% fake</p>
-</div>
-<div class="card" style="position:absolute; left:612px; top:0px; width:440px; height:170px; padding:24px 28px; justify-content:center;">
-<p class="ct">+ δ, ‖δ‖∞ ≤ ε</p><p class="cx">PGD against the detector’s loss</p>
-</div>
-<div class="card edge-b" style="position:absolute; left:1224px; top:0px; width:440px; height:170px; padding:24px 28px; justify-content:center;">
-<p class="ct">Same-looking image</p><p class="cx">detector: “real”</p>
-</div>
-<x-connector x1="440" y1="85" x2="612" y2="85" head="end" style="color:#4A5263; border-width:3px;"></x-connector>
-<x-connector x1="1052" y1="85" x2="1224" y2="85" head="end" style="color:#4A5263; border-width:3px;"></x-connector>
-</div>
-<div class="cards3">
-<div class="card anim" style="--i:1; padding:28px;">
-<p class="tagb">CARLINI &amp; FARID, CVPR-W 2020</p>
-<p class="cx">White-box and black-box perturbations pushed forensic classifiers’ accuracy on fakes close to zero.</p>
-</div>
-<div class="card anim" style="--i:2; padding:28px;">
-<p class="tagb">HUSSAIN ET AL., WACV 2021</p>
-<p class="cx">Attacks on XceptionNet and MesoNet video detectors kept working after video compression.</p>
-</div>
-<div class="card anim" style="--i:3; padding:28px;">
-<p class="tagb">OJHA ET AL., CVPR 2023</p>
-<p class="cx">Detectors trained on GAN images generalise poorly to diffusion images, even with no attacker at all.</p>
+<div class="anim" style="--i:4; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<img src="media/d3fe731a2356.png" alt="Illustration: a 3D-printed turtle with a colourful texture; the AI sees a rifle." style="width:380px; height:280px;">
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#A6441A;">3D OBJECTS</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Printed turtle: labelled “rifle”</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Athalye et al., ICML 2018</i></p>
 </div>
 </div>
-<div class="foot"><p class="src">The 97% figure in the flow is illustrative; results are in the cited papers</p><p class="pg"></p></div>
-<aside>This is the “Adv. attack → fail detector” link in the flow. Two separate failure modes: an active attacker (Carlini and Farid; Hussain et al.) and passive distribution shift to a new generator family (Ojha et al.). A responsible deployment has to be tested against both. We return to how to strengthen detectors in part five.</aside>
+<div class="foot"><p class="src">Eykholt et al., CVPR 2018 (photos: RP2 code, MIT licence); McAfee Advanced Threat Research, 19 Feb 2020; Sharif et al., CCS 2016; Athalye, Engstrom, Ilyas &amp; Kwok, ICML 2018</p><p class="pg"></p></div>
+<aside>The road-sign card uses real photos released by the RP2 authors with their code (MIT licence, github.com/evtimovi/robust_physical_perturbations): a stop sign and the same sign with the sticker pattern their attack produced. The other three pictures are drawn; the car card is a drawn animation of the sign and speedometer, not McAfee’s footage. Road signs: black-and-white stickers made a real stop sign read as “Speed Limit 45” in 100% of lab images and 84.8% of frames from a drive-by video. Cars: McAfee researchers put about two inches of black tape across the middle of the “3” on a 35 mph sign; the Mobileye EyeQ3 camera in 2016 Tesla Model S and X cars read it as 85 mph, and with traffic-aware cruise control on, the car began to speed up. Newer Mobileye versions were not fooled. Face recognition: glasses with a printed pattern let a wearer dodge recognition or be identified as a chosen person. 3D objects: using Expectation over Transformation, a 3D-printed turtle was labelled “rifle” by ImageNet models from most angles. The trick behind physical attacks is optimising over many transformations (angle, distance, lighting, printing error) instead of one fixed image; it is still PGD underneath, with the gradient averaged over random transformations. Driving, airport gates and phone unlock all inherit these weaknesses.</aside>
 </section>
 
 <section id="defenses">
@@ -858,16 +859,37 @@ body.shownotes #notes { display:block; }
 <p class="eyebrow">DEFENCES AND THEIR LIMITS</p>
 <h2 class="title">Most defences have been broken; the survivors cost accuracy or compute</h2>
 </div>
-<table class="t anim" style="--i:1;">
-<tr class="t-head"><th style="width:22%;">Defence</th><th style="width:36%;">Idea</th><th style="width:42%;">What the literature found</th></tr>
-<tr><td>Adversarial training</td><td>Train on PGD examples (Madry et al., 2018)</td><td>Still the strongest empirical defence; several times the training cost and lower clean accuracy</td></tr>
-<tr><td>Input transforms, gradient masking</td><td>Denoise, compress or randomise inputs</td><td>Athalye, Carlini &amp; Wagner (ICML 2018): 7 of 9 ICLR 2018 defences relied on obfuscated gradients; 6 broken fully, 1 partly</td></tr>
-<tr><td>Detecting adversarial inputs</td><td>A second network flags perturbed inputs</td><td>Carlini &amp; Wagner (AISec 2017) bypassed ten detection methods</td></tr>
-<tr><td>Certified robustness</td><td>Randomised smoothing gives a provable L2 radius (Cohen et al., 2019)</td><td>Radii are small and prediction needs many noisy samples</td></tr>
-<tr><td>Standard evaluation</td><td>AutoAttack and RobustBench (Croce &amp; Hein, 2020)</td><td>Turns “we tried FGSM” into a reproducible benchmark</td></tr>
-</table>
+<div style="display:flex; flex-direction:column; gap:28px;">
+<div style="display:flex; flex-direction:row; gap:24px;">
+<div class="anim" style="--i:1; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<video src="media/f7a9e8ba9684.mp4" poster="media/9778c4208f2f.png" playsinline preload="metadata" style="width:380px; height:280px;; object-fit:contain;" aria-label="Animation: a point x near the decision boundary between cat and dog, with a pink epsilon box whose corner crosses the boundary, so the attack makes the model wrong. Training on PGD examples moves the boundary away (old boundary dashed); now the whole box stays on the cat side and the model stays right." data-autoplay muted loop></video>
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#1E8A5A;">ADVERSARIAL TRAINING</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Works best, but slower to train and a bit less accurate</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Madry et al., ICLR 2018</i></p>
+</div>
+<div class="anim" style="--i:2; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<video src="media/32b0da7332b7.mp4" poster="media/af5ff9bc0cec.png" playsinline preload="metadata" style="width:380px; height:280px;; object-fit:contain;" aria-label="Animation: an attacked image passes through a denoise or JPEG filter into the model, which answers correctly. Then the attacker differentiates through the filter too, shown as a pink arrow jumping over it, and the model is wrong again: 6 of 9 defences broken." data-autoplay muted loop></video>
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828;">INPUT FILTERS</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Broken: the attacker learns the filter too</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Athalye, Carlini &amp; Wagner, ICML 2018</i></p>
+</div>
+<div class="anim" style="--i:3; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<video src="media/8ceba69ce782.mp4" poster="media/676be19a988d.png" playsinline preload="metadata" style="width:380px; height:280px;; object-fit:contain;" aria-label="Animation: an attacked image goes to the model and to a separate detector. At first the detector's alarm flashes red. Then the attack is adapted to fool the detector as well; the light turns green, looks normal, while the model is still wrong: 10 detectors bypassed." data-autoplay muted loop></video>
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828;">DETECTORS</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Bypassed: the attack fools the alarm as well</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Carlini &amp; Wagner, AISec 2017</i></p>
+</div>
+<div class="anim" style="--i:4; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<video src="media/dac85f6e9845.mp4" poster="media/4a94d5c1affb.png" playsinline preload="metadata" style="width:380px; height:280px;; object-fit:contain;" aria-label="Animation: many noisy copies of the input x appear as dots and the model votes over them. A green circle of certified radius r is drawn: inside it the prediction is provably safe. A red arrow beyond the circle reaches the other class: beyond r there is no promise, and r is small and prediction is slow." data-autoplay muted loop></video>
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#A6441A;">CERTIFIED</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Provably safe, but only within a small radius</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Cohen et al., ICML 2019</i></p>
+</div>
+</div>
+<div class="anim" style="--i:5; display:flex; flex-direction:row; align-items:center; gap:20px; background:#EDE8DD; border-left:6px solid #F2895A; border-radius:14px; padding:12px 24px;"><p style="margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#121826;">LESSON</p><p style="margin:0; font-size:26px; color:#121826;">Judge a defence by the strongest attack it survives: PGD or AutoAttack, never FGSM alone.</p></div>
+</div>
 <div class="foot"><p class="src">Madry et al., ICLR 2018; Athalye et al., ICML 2018; Carlini &amp; Wagner, AISec 2017; Cohen et al., ICML 2019; Croce &amp; Hein, ICML 2020</p><p class="pg"></p></div>
-<aside>The responsible-AI takeaway: never claim robustness from a weak attack. If a paper or product only reports FGSM results, ask for PGD with restarts or AutoAttack. Robustness is also a fairness issue: Xu et al. (ICML 2021) found adversarial training can widen accuracy gaps between classes.</aside>
+<aside>Four families of defence, each shown as a short animation. Adversarial training (Madry et al., 2018): train on PGD examples so the decision boundary moves away from the data and the ε-box no longer crosses it. It is still the strongest empirical defence, but it costs several times the training compute and lowers clean accuracy. Input filters and gradient masking: denoise, compress or randomise inputs. Athalye, Carlini and Wagner (ICML 2018) found that 7 of 9 ICLR 2018 defences relied on obfuscated gradients; by approximating the gradient through the filter they broke 6 fully and 1 partly. Detectors: a second network flags perturbed inputs; Carlini and Wagner (AISec 2017) bypassed ten detection methods by attacking the detector at the same time. Certified robustness: randomised smoothing (Cohen et al., 2019) votes over many noisy copies and proves that no change smaller than radius r can flip the answer, but r is small and each prediction needs many samples. Standard evaluation: AutoAttack and RobustBench (Croce and Hein, 2020) turn “we tried FGSM” into a reproducible benchmark. Responsible-AI takeaway: never claim robustness from a weak attack; if a paper or product only reports FGSM, ask for PGD with restarts or AutoAttack. Robustness is also a fairness issue: Xu et al. (ICML 2021) found adversarial training can widen accuracy gaps between classes. The pictures are schematic.</aside>
 </section>
 
 <section id="copyright">
@@ -999,13 +1021,6 @@ body.shownotes #notes { display:block; }
 <section id="trust-divider" class="dark" style="justify-content:center; gap:32px;">
 <p class="divnum anim">04 · BUILDING TRUST</p>
 <h1 class="display anim" style="--i:1; max-width:1500px;">Human in the loop, and explanations people can check</h1>
-<div class="pills anim" style="--i:2;">
-<p class="pill pb">Human oversight</p>
-<p class="pill pb">Grad-CAM</p>
-<p class="pill pb">SHAP</p>
-<p class="pill pb">t-SNE</p>
-<p class="pill pb">LLM interpretability</p>
-</div>
 <div class="foot"><p class="src">Part 4 of 5</p><p class="pg"></p></div>
 <aside>Part three showed how models fail. Part four is about how people notice: oversight in the workflow, and explanations that let a person check whether the model is right for the right reason.</aside>
 </section>

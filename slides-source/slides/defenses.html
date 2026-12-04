@@ -3,14 +3,35 @@
 <p class="eyebrow">DEFENCES AND THEIR LIMITS</p>
 <h2 class="title">Most defences have been broken; the survivors cost accuracy or compute</h2>
 </div>
-<table class="t anim" style="--i:1;">
-<tr class="t-head"><th style="width:22%;">Defence</th><th style="width:36%;">Idea</th><th style="width:42%;">What the literature found</th></tr>
-<tr><td>Adversarial training</td><td>Train on PGD examples (Madry et al., 2018)</td><td>Still the strongest empirical defence; several times the training cost and lower clean accuracy</td></tr>
-<tr><td>Input transforms, gradient masking</td><td>Denoise, compress or randomise inputs</td><td>Athalye, Carlini &amp; Wagner (ICML 2018): 7 of 9 ICLR 2018 defences relied on obfuscated gradients; 6 broken fully, 1 partly</td></tr>
-<tr><td>Detecting adversarial inputs</td><td>A second network flags perturbed inputs</td><td>Carlini &amp; Wagner (AISec 2017) bypassed ten detection methods</td></tr>
-<tr><td>Certified robustness</td><td>Randomised smoothing gives a provable L2 radius (Cohen et al., 2019)</td><td>Radii are small and prediction needs many noisy samples</td></tr>
-<tr><td>Standard evaluation</td><td>AutoAttack and RobustBench (Croce &amp; Hein, 2020)</td><td>Turns “we tried FGSM” into a reproducible benchmark</td></tr>
-</table>
+<div style="display:flex; flex-direction:column; gap:28px;">
+<div style="display:flex; flex-direction:row; gap:24px;">
+<div class="anim" style="--i:1; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<img src="/_blob/9778c4208f2fa96d2c447d9f8d531fe0" data-video="/_blob/f7a9e8ba96843f00b9728221e0f7b06f" alt="Animation: a point x near the decision boundary between cat and dog, with a pink epsilon box whose corner crosses the boundary, so the attack makes the model wrong. Training on PGD examples moves the boundary away (old boundary dashed); now the whole box stays on the cat side and the model stays right." style="width:380px; height:280px;">
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#1E8A5A;">ADVERSARIAL TRAINING</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Works best, but slower to train and a bit less accurate</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Madry et al., ICLR 2018</i></p>
+</div>
+<div class="anim" style="--i:2; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<img src="/_blob/af5ff9bc0cec79a5953516ae6fd6cb35" data-video="/_blob/32b0da7332b701178d552f0332e1afa7" alt="Animation: an attacked image passes through a denoise or JPEG filter into the model, which answers correctly. Then the attacker differentiates through the filter too, shown as a pink arrow jumping over it, and the model is wrong again: 6 of 9 defences broken." style="width:380px; height:280px;">
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828;">INPUT FILTERS</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Broken: the attacker learns the filter too</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Athalye, Carlini &amp; Wagner, ICML 2018</i></p>
+</div>
+<div class="anim" style="--i:3; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<img src="/_blob/676be19a988ddaad3bc7aa1cc8bd9d4a" data-video="/_blob/8ceba69ce782c14a7be501a037c5a432" alt="Animation: an attacked image goes to the model and to a separate detector. At first the detector's alarm flashes red. Then the attack is adapted to fool the detector as well; the light turns green, looks normal, while the model is still wrong: 10 detectors bypassed." style="width:380px; height:280px;">
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#C62828;">DETECTORS</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Bypassed: the attack fools the alarm as well</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Carlini &amp; Wagner, AISec 2017</i></p>
+</div>
+<div class="anim" style="--i:4; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<img src="/_blob/4a94d5c1affbacf8bf473edc4f2118e6" data-video="/_blob/dac85f6e9845c1c713975b0eb616abb7" alt="Animation: many noisy copies of the input x appear as dots and the model votes over them. A green circle of certified radius r is drawn: inside it the prediction is provably safe. A red arrow beyond the circle reaches the other class: beyond r there is no promise, and r is small and prediction is slow." style="width:380px; height:280px;">
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#A6441A;">CERTIFIED</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Provably safe, but only within a small radius</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Cohen et al., ICML 2019</i></p>
+</div>
+</div>
+<div class="anim" style="--i:5; display:flex; flex-direction:row; align-items:center; gap:20px; background:#EDE8DD; border-left:6px solid #F2895A; border-radius:14px; padding:12px 24px;"><p style="margin:0; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#121826;">LESSON</p><p style="margin:0; font-size:26px; color:#121826;">Judge a defence by the strongest attack it survives: PGD or AutoAttack, never FGSM alone.</p></div>
+</div>
 <div class="foot"><p class="src">Madry et al., ICLR 2018; Athalye et al., ICML 2018; Carlini &amp; Wagner, AISec 2017; Cohen et al., ICML 2019; Croce &amp; Hein, ICML 2020</p><p class="pg"></p></div>
-<aside>The responsible-AI takeaway: never claim robustness from a weak attack. If a paper or product only reports FGSM results, ask for PGD with restarts or AutoAttack. Robustness is also a fairness issue: Xu et al. (ICML 2021) found adversarial training can widen accuracy gaps between classes.</aside>
+<aside>Four families of defence, each shown as a short animation. Adversarial training (Madry et al., 2018): train on PGD examples so the decision boundary moves away from the data and the ε-box no longer crosses it. It is still the strongest empirical defence, but it costs several times the training compute and lowers clean accuracy. Input filters and gradient masking: denoise, compress or randomise inputs. Athalye, Carlini and Wagner (ICML 2018) found that 7 of 9 ICLR 2018 defences relied on obfuscated gradients; by approximating the gradient through the filter they broke 6 fully and 1 partly. Detectors: a second network flags perturbed inputs; Carlini and Wagner (AISec 2017) bypassed ten detection methods by attacking the detector at the same time. Certified robustness: randomised smoothing (Cohen et al., 2019) votes over many noisy copies and proves that no change smaller than radius r can flip the answer, but r is small and each prediction needs many samples. Standard evaluation: AutoAttack and RobustBench (Croce and Hein, 2020) turn “we tried FGSM” into a reproducible benchmark. Responsible-AI takeaway: never claim robustness from a weak attack; if a paper or product only reports FGSM, ask for PGD with restarts or AutoAttack. Robustness is also a fairness issue: Xu et al. (ICML 2021) found adversarial training can widen accuracy gaps between classes. The pictures are schematic.</aside>
 </section>

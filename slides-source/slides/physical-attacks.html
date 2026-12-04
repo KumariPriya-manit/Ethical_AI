@@ -3,27 +3,32 @@
 <p class="eyebrow">OUT OF THE LAB</p>
 <h2 class="title">Adversarial examples survive printing, cameras and changing viewpoints</h2>
 </div>
-<div class="cards3">
-<div class="card edge-o anim" style="--i:1;">
-<p class="tag">ROAD SIGNS</p>
-<p class="ct">Stickers on a stop sign</p>
-<p class="cx">Black-and-white stickers made a real stop sign read as “Speed Limit 45” in 100% of lab images and 84.8% of frames from a drive-by video.</p>
-<p class="tagb">Eykholt et al., CVPR 2018</p>
+<div style="display:flex; flex-direction:row; gap:24px;">
+<div class="anim" style="--i:1; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<img src="/_blob/74061e3426b3a4e180fd6f0df49802cc" alt="Real photos from the RP2 authors: a stop sign, and the same sign with the black, white and coloured sticker pattern produced by their attack; the AI no longer sees a stop sign." style="width:380px; height:280px;">
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#A6441A;">ROAD SIGNS</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Stickers: stop sign read as “Limit 45”</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Eykholt et al., CVPR 2018</i></p>
 </div>
-<div class="card edge-o anim" style="--i:2;">
-<p class="tag">FACE RECOGNITION</p>
-<p class="ct">Printed eyeglass frames</p>
-<p class="cx">Patterned glasses let a wearer dodge recognition or be identified as a chosen person.</p>
-<p class="tagb">Sharif et al., ACM CCS 2016</p>
+<div class="anim" style="--i:2; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<img src="/_blob/fc6e13a68484d737f81367a4db91ba6e" data-video="/_blob/401505678d63318c30f7a4cc76f52268" alt="Animation: a 35 mph speed-limit sign on a pole with a short strip of black tape extending the middle of the 3. The car's dashboard sign icon changes from LIMIT 35 to LIMIT 85, and the speedometer needle swings from 35 to 85 mph: the car reads 85 and speeds up." style="width:380px; height:280px;">
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#A6441A;">CARS</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">2-inch tape: a Tesla read 35 mph as 85</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>McAfee, Feb 2020</i></p>
 </div>
-<div class="card edge-o anim" style="--i:3;">
-<p class="tag">3D OBJECTS</p>
-<p class="ct">A turtle seen as a rifle</p>
-<p class="cx">Expectation over Transformation produced a 3D-printed turtle that ImageNet models labelled “rifle” from most angles.</p>
-<p class="tagb">Athalye et al., ICML 2018</p>
+<div class="anim" style="--i:3; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<img src="/_blob/846e7a42c3ae5882920f3ab2b2d8d776" alt="Illustration: a person wearing glasses with a colourful printed pattern; the face-recognition system identifies them as a different person, Person B." style="width:380px; height:280px;">
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#A6441A;">FACE RECOGNITION</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Printed glasses: recognised as someone else</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Sharif et al., ACM CCS 2016</i></p>
+</div>
+<div class="anim" style="--i:4; flex:1 1 0; display:flex; flex-direction:column; gap:6px;">
+<img src="/_blob/d3fe731a235650477dd606cecf3f4c0e" alt="Illustration: a 3D-printed turtle with a colourful texture; the AI sees a rifle." style="width:380px; height:280px;">
+<p style="margin:6px 0px 0px 0px; font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; letter-spacing:2px; color:#A6441A;">3D OBJECTS</p>
+<p style="margin:0; font-size:26px; font-weight:700; line-height:1.3; color:#121826;">Printed turtle: labelled “rifle”</p>
+<p style="margin:0; font-size:24px; color:#4A5263;"><i>Athalye et al., ICML 2018</i></p>
 </div>
 </div>
-<p class="body">Safety-critical settings, such as driving, airport gates and phone unlock, inherit these weaknesses.</p>
-<div class="foot"><p class="src">Eykholt et al., CVPR 2018; Sharif et al., CCS 2016; Athalye, Engstrom, Ilyas &amp; Kwok, ICML 2018</p><p class="pg"></p></div>
-<aside>The trick that makes physical attacks work is optimising over a distribution of transformations (angle, distance, lighting, printing error) instead of one fixed image. That is the Expectation over Transformation idea, and it is still PGD underneath, just with the gradient averaged over random transformations.</aside>
+<div class="foot"><p class="src">Eykholt et al., CVPR 2018 (photos: RP2 code, MIT licence); McAfee Advanced Threat Research, 19 Feb 2020; Sharif et al., CCS 2016; Athalye, Engstrom, Ilyas &amp; Kwok, ICML 2018</p><p class="pg"></p></div>
+<aside>The road-sign card uses real photos released by the RP2 authors with their code (MIT licence, github.com/evtimovi/robust_physical_perturbations): a stop sign and the same sign with the sticker pattern their attack produced. The other three pictures are drawn; the car card is a drawn animation of the sign and speedometer, not McAfee’s footage. Road signs: black-and-white stickers made a real stop sign read as “Speed Limit 45” in 100% of lab images and 84.8% of frames from a drive-by video. Cars: McAfee researchers put about two inches of black tape across the middle of the “3” on a 35 mph sign; the Mobileye EyeQ3 camera in 2016 Tesla Model S and X cars read it as 85 mph, and with traffic-aware cruise control on, the car began to speed up. Newer Mobileye versions were not fooled. Face recognition: glasses with a printed pattern let a wearer dodge recognition or be identified as a chosen person. 3D objects: using Expectation over Transformation, a 3D-printed turtle was labelled “rifle” by ImageNet models from most angles. The trick behind physical attacks is optimising over many transformations (angle, distance, lighting, printing error) instead of one fixed image; it is still PGD underneath, with the gradient averaged over random transformations. Driving, airport gates and phone unlock all inherit these weaknesses.</aside>
 </section>
