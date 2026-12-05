@@ -1,0 +1,28 @@
+<section id="4246adc2" style="justify-content:flex-start; gap:24px; background:#f6f3ec">
+<div class="head">
+<h2 class="title" style="color:#121826;">Adversarial T-shirt: <span style="color:#C62828;">the wearer vanishes</span></h2>
+</div>
+<div style="display:flex; flex-direction:row; gap:36px; align-items:flex-start;">
+<div style="width:724px; display:flex; flex-direction:column; gap:10px;">
+<img class="anim" src="/_blob/68e9ccf6f14e6dddfc68c298094abee7" alt="Paper Figure 1: six frames from a video of two people walking towards the camera in a hallway, one in a normal shirt and one in a printed T-shirt, for four attack methods. Pink boxes mark detected persons. In the top two rows (the authors' T-shirt, digital and physical) only the person in the normal shirt is boxed. In the bottom two rows (no wrinkle model, and an earlier patch printed on a T-shirt) both people are boxed. The last column shows each printed pattern." style="--i:1; width:724px; height:612px; border-radius:12px; border:2px solid #D6D2C8; background:#FFFFFF;">
+<p class="anim" style="--i:2; margin:0; font-size:22px; line-height:1.35; color:#121826;">Pink box = person found. Top rows: <span style="color:#C62828; font-weight:700;">the wearer gets none</span>.</p>
+</div>
+<div style="flex:1 1 0; display:flex; flex-direction:column; gap:18px;">
+<div class="anim" style="--i:3; display:flex; flex-direction:column; gap:10px;">
+<p style="margin:0; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:20px; font-weight:600; letter-spacing:1.5px; color:#2559B8;">REAL WORLD · YOLOv2 · % OF FRAMES HIDDEN</p>
+<div style="display:flex; align-items:center; gap:12px;"><span style="width:300px; text-align:right; font-size:22px; color:#121826;"><b>Ours:</b> models cloth wrinkles</span><div style="width:342px; height:26px; background:#C62828; border-radius:0 4px 4px 0;"></div><span style="font-size:24px; font-weight:700; color:#C62828;">57</span></div>
+<div style="display:flex; align-items:center; gap:12px;"><span style="width:300px; text-align:right; font-size:22px; color:#121826;">Same, no wrinkle model</span><div style="width:222px; height:26px; background:#8A8F99; border-radius:0 4px 4px 0;"></div><span style="font-size:24px; color:#121826;">37</span></div>
+<div style="display:flex; align-items:center; gap:12px;"><span style="width:300px; text-align:right; font-size:22px; color:#121826;">Earlier patch on a T-shirt</span><div style="width:108px; height:26px; background:#8A8F99; border-radius:0 4px 4px 0;"></div><span style="font-size:24px; color:#121826;">18</span></div>
+</div>
+<div class="anim" style="--i:4; display:flex; flex-direction:row; gap:18px; align-items:center;">
+<img src="/_blob/bc0bcae64ddcf1cb41bfaabf679390b3" alt="Paper Figure 7: the wearer of the adversarial T-shirt in an office, a parking lot and at a crossroad. The detector boxes other people, cars and a backpack, but not the wearer." style="width:476px; height:280px; border-radius:12px; border:2px solid #D6D2C8; background:#FFFFFF;">
+<p style="margin:0; font-size:22px; line-height:1.35; color:#121826;">Office, parking lot, crossroad: people, cars, even a backpack get boxes. <b>The wearer does not.</b></p>
+</div>
+<div class="anim" style="--i:5; background:#FFF5F5; border:3px solid #C62828; border-radius:16px; padding:12px 18px; display:flex; flex-direction:column; gap:6px;">
+<p style="margin:0; font-size:24px; line-height:1.35; color:#121826;">74% hidden in digital tests. Also beats <b>Faster R-CNN</b> (47% real world). <span style="color:#C62828; font-weight:700;">A printed shirt defeats surveillance AI.</span></p>
+</div>
+</div>
+</div>
+<div class="foot"><p style="flex:0 1 auto; box-sizing:border-box; min-width:min-content; font-family:Inter, Arial, sans-serif; font-size:24px; line-height:1.2; color:#121826; margin:0" class="src"><a href="https://arxiv.org/abs/1910.11099">Xu et al., “Adversarial T-shirt! Evading Person Detectors in a Physical World”, ECCV 2020, arXiv:1910.11099</a>&nbsp;</p></div>
+<aside>This is the paper behind the T-shirt story from the opening slides. Xu and colleagues at Northeastern University, the MIT-IBM Watson AI Lab and MIT designed a pattern that, printed on an ordinary T-shirt, stops a person detector from drawing a box around the wearer. Earlier physical attacks worked on rigid things such as stop signs or a printed cardboard patch; a T-shirt wrinkles every time the wearer moves, and that breaks the pattern. Their fix was to film people in checkerboard shirts, track how the squares bend, and fit a thin-plate-spline warp, so the optimiser trains the pattern on realistic wrinkles as well as changes in scale, brightness, contrast, blur and printer colour. The loss pushes down the highest person score of any box overlapping the wearer. Figure 1 shows the result: in the top two rows only the person in the normal shirt is boxed; with plain affine warps or the older cardboard-style patch, both people are found. In real-world videos against YOLOv2 the shirt hides the wearer in 57% of frames, against 37% without the wrinkle model and 18% for the earlier patch printed on a T-shirt; in digital tests it reaches 74%, and against Faster R-CNN 47% in the real world. A min-max ensemble version attacks both detectors at once. Limits matter too: success falls beyond about 4 metres or 20 degrees, sitting and occlusion hurt it, and transfer to an unseen detector is weak at around 10 to 13%. The lesson for responsible AI: surveillance and safety systems are deployed as if detection were reliable, yet an ordinary printed shirt can make a person disappear for the camera.</aside>
+</section>
